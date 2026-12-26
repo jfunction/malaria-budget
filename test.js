@@ -28,4 +28,10 @@ assert(g.year === 5 && g.years.length === 4 && G.turning(g.years).length > 5);
 for (const k of [0, 1, 2, 3]) { const e = G.explain(g.years, k); assert(Math.abs(e.steps.reduce((x, s) => x + s[1], 0) - e.total) < 4, 'explanation ' + k); }
 // moving stock helps Karo, hurts Bisana, and leaves spraying alone
 const mv = G.play(G.newGame(), G.START, 'raid').last; assert(mv.karo.deaths < none.deaths && mv.karo.deaths > full.deaths && mv.bisana.deaths > G.play(G.newGame(), G.START, 'none').last.bisana.deaths);
+// the hints about case counts must never point the wrong way: compare them with the hidden truth over many random games
+{ let n = 0, bad = {more: 0, less: 0, none: 0}, seen = {more: 0, less: 0, none: 0, both: 0}, rnd = 7; const R = m => (rnd = rnd * 16807 % 2147483647) % m;
+  for (let i = 0; i < 1500; i++) { let s = G.newGame(), p = s.plan; for (let k = 0; k < 4; k++) { p = G.clone(p); for (let j = R(4); j > 0; j--) { const id = G.I[R(9)]; p = G.setLevel(p, id, Math.max(0, Math.min(3, G.levelOf(p, id) + (R(2) ? 1 : -1)))); } p = G.trim(s, p); const o = G.event(s, p).options.filter(x => !x.blocked); s = G.play(s, p, o[R(o.length)].id);
+    const y = s.years[k], t = (r, q) => G.D.reduce((a, d) => a + r[d][q], 0), gap = t(y.res, 'repCases') / t(y.before, 'repCases') - t(y.res, 'cases') / t(y.before, 'cases'), c = G.counting(s.years, k), kind = c.more.length ? (c.less.length ? 'both' : 'more') : c.less.length ? 'less' : 'none';
+    seen[kind]++; n++; if (kind === 'more' && gap < -.01 || kind === 'less' && gap > .01 || kind === 'none' && Math.abs(gap) > .05) bad[kind]++; } }
+  console.log('case-count hints', JSON.stringify({n, seen, bad})); assert(bad.more + bad.less + bad.none < n * .02); }
 console.log('all checks passed; year 1 code', G.encode({year: 1}));

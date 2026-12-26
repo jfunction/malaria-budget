@@ -292,6 +292,14 @@ const G = (() => {
       return {id, from: levelOf(prev, id), to: levelOf(y.plan, id), deaths: all(now, 'deaths') - all(r, 'deaths'), rep: all(now, 'repCases') / all(r, 'repCases') - 1, selu: now.selu.cases / r.selu.cases - 1}; }).sort((a, b) => a.deaths - b.deaths);
     return {steps, items, total: all(now, 'repDeaths') - all(was, 'repDeaths'), rep: all(now, 'repCases') / all(was, 'repCases') - 1, real: all(now, 'cases') / all(was, 'cases') - 1};
   }
+  // (Selu is left out: it is too small to move the national count.) Things the team can see that change how many cases get found. Nothing here uses the true numbers.
+  const SHORT = [['half', 'raid', 'none'], [], ['move'], []]; // event choices that leave clinics short
+  function counting(years, k) {
+    const y = years[k], prev = k ? years[k - 1].plan : START, more = [], less = [];
+    for (const id of ['treatK', 'treatB', 'survN']) { const d = levelOf(y.plan, id) - levelOf(prev, id); if (d) (d > 0 ? more : less).push(id); }
+    if (SHORT[k].includes(y.choice)) less.push('short'); else if (k && SHORT[k - 1].includes(years[k - 1].choice)) more.push('restocked');
+    return {more, less};
+  }
   const below = plan => D.map(d => ['nets', 'treat', 'irs'].some(l => plan[l][d] < START[l][d]));
   // Cost per death averted over two years for one step up from the inherited plan, no events.
   function valueTable() {
@@ -327,6 +335,6 @@ const G = (() => {
     const b = i => !!(v >> i & 1), year = (v & 3) + 1; if (year === 1) return v ? null : {year};
     return {year, claw: b(2), rep: b(3) + 2 * b(4) + 4 * b(5) + 8 * b(6), seluUp: b(7), karoUp: b(8), poor: b(9), cut: [b(10), b(11), b(12)], low: b(13)};
   }
-  return {D, L, I, ITEMS, setLevel, levelOf, itemCost, snap, NAME, DIST, LEVER, START, FIXED, GRANT, FLEX, DELIVERY, PAR, clone, r2, baseline, newGame, cost, money, event, YEARS, trim, carry, turning, ask, play, explain, rollover, below, valueTable, facts, encode, decode};
+  return {D, L, I, ITEMS, setLevel, levelOf, itemCost, snap, NAME, DIST, LEVER, START, FIXED, GRANT, FLEX, DELIVERY, PAR, clone, r2, baseline, newGame, cost, money, event, YEARS, trim, carry, turning, ask, play, explain, counting, rollover, below, valueTable, facts, encode, decode};
 })();
 if (typeof module !== 'undefined') module.exports = G;
