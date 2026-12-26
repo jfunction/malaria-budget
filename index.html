@@ -1,0 +1,3137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Malaria Budget</title>
+<meta name="claude:search" content="A co-operative classroom strategy game about malaria policy. Teams of three or four share a laptop showing a map and budget, while each player reads a private role brief on a phone. They set nets, spraying, treatment and surveillance levels in three fictional districts, respond to an event each year and, from year 3, question a modelling team, over four years. Teal, marigold and coral illustrated map. Also a policy simulation or serious game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08262d);--ink:light-dark(#10282e,#eaf3f2);--soft:light-dark(#4a6167,#a9c1c4);--panel:light-dark(#e9f1f0,#103a43);--line:light-dark(#bfd0cf,#2b5a64);--sea:#0b4f5c;--sun:#f6b21a;--bad:light-dark(#b52f1f,#ff9684);--karo:#f3b431;--bisana:#f08a72;--selu:#9fb4ea;--all:#38a386}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}h1,h2{font-weight:800;line-height:1.08;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:18px;line-height:1.25}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+.sea{background:var(--sea);color:#fff}.pad{padding-block:clamp(24px,3.5vw,48px)}
+.stackv>*+*{margin-top:14px}.big>*+*{margin-top:24px}
+.two{display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}.two.top{align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:18px;max-width:62ch}.soft{color:var(--soft)}.sea .soft{color:#c4dde0}.small{font-size:14px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:2px solid currentColor;background:none;padding:8px 18px;font-weight:600}
+button.go{background:var(--sun);border-color:var(--sun);color:#1d2100;font-size:18px;padding:12px 24px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+select,input{min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;max-width:100%}
+svg{display:block;width:100%;height:auto}svg text{font-family:inherit}
+.top{align-items:start}
+header.bar{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding-block:12px}
+header.bar b{font-size:19px;font-weight:800}
+.steps{display:flex;gap:6px;list-style:none;padding:0;flex-wrap:wrap}.steps li{padding:3px 11px;border-radius:99px;font-size:14px;color:#c4dde0}.steps li[aria-current]{background:#fff;color:#0b4f5c;font-weight:700}
+.code{font-weight:800;font-size:24px;letter-spacing:.14em;color:var(--sun)}
+.press{background:#fff;color:#14272c;padding:18px 20px;border-radius:4px}.press p:first-child{font-size:13px;border-bottom:2px solid #14272c;padding-bottom:5px;margin-bottom:10px}.press h3{font-size:24px;line-height:1.12;font-weight:800}
+.press p+h3+p{margin-top:8px}
+.budget{position:sticky;top:0;z-index:3;background:var(--bg);padding-block:14px;border-bottom:2px solid var(--line)}
+.pots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px 28px}.clk{text-align:right;min-width:104px}.clk span{display:block}.clk .num{font-variant-numeric:tabular-nums}@media(max-width:760px){.pots{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}.clk{grid-area:1/1/2/3;display:flex;justify-content:space-between;align-items:center}.clk .num{font-size:24px}.dlv{display:none}.pots .small{font-size:13px;line-height:1.3}}.pots>div>p:first-child{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.meter{height:16px;border-radius:4px;background:var(--panel);overflow:hidden;display:flex;margin-top:5px;border:1px solid var(--line)}.meter i{background:light-dark(#0b4f5c,#62b7c4)}.meter i.o{background:var(--bad)}.over{color:var(--bad);font-weight:700}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:18px}.board section{display:grid;gap:12px;grid-template-rows:auto repeat(3,1fr)}.board .rest{grid-template-rows:auto 1fr auto}.nat{background:color-mix(in srgb,var(--all) 26%,var(--bg));border-radius:14px;padding:12px;margin-inline:-12px;display:grid;gap:12px}.nat .card{background:var(--bg)}.nat .step button{background:var(--panel)}.col{border-bottom:6px solid var(--c);padding-bottom:5px;font-size:20px}
+.card{background:var(--panel);border-radius:12px;padding:14px 16px;display:grid;gap:9px;align-content:start}.card.ch{box-shadow:inset 0 0 0 3px var(--sun)}.card .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}.card .hd>div:first-child{flex:1 1 130px}
+.step{display:grid;grid-template-columns:44px 74px 44px;align-items:center;text-align:center;align-self:start}.step button{padding:0;width:44px;font-size:22px;line-height:1;border:0;background:var(--bg)}.step b{font-size:15px}.lock .step button{visibility:hidden}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.board section,.board .rest{grid-template-rows:none}.nat{margin-inline:-8px;padding:8px}}
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-size:13px;text-align:center}.cal span{background:#083e49;padding:4px 0;border-radius:3px;overflow:hidden}.cal .now{background:var(--sun);color:#1d2100;font-weight:700}.cal i{font-style:normal;line-height:1.25;border-radius:3px;padding:3px 6px;text-align:left}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 60px;gap:10px 14px;align-items:center}.why .z{position:relative;height:26px;background:linear-gradient(var(--line),var(--line)) 50% 0/2px 100% no-repeat}.why .z i{position:absolute;top:0;bottom:0;border-radius:3px}.why>b{text-align:right}@media(max-width:600px){.why{grid-template-columns:minmax(0,1fr) 60px;grid-auto-flow:dense}.why .z{grid-column:1/-1}.why>span{grid-column:1}.why>b{grid-column:2}}
+.pips{display:flex;gap:3px;justify-content:center;margin:4px 0}.pips i{width:13px;height:5px;border-radius:2px;background:var(--line)}.pips i.on{background:var(--ink)}
+.opts{display:grid;gap:12px}.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;text-align:left;border-color:#5b8d96;padding:14px 18px;color:#fff;font-weight:400}.opt:disabled{opacity:.72;border-style:dashed}.opt[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1d2100}.opt b{font-size:18px}.opt span{grid-column:1/-1}.opt:not(:disabled):not([aria-pressed=true]):hover{background:#08414c}.opt .no{color:#ffc3b8}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.num{font-size:clamp(28px,3.4vw,42px);font-weight:800;line-height:1.05}
+.dist{border-top:8px solid var(--c);padding-top:12px}
+blockquote{margin:0;font-size:clamp(20px,2.4vw,27px);line-height:1.32;font-weight:500;max-width:36ch}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}@media(max-width:760px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.roles button{border:0;background:var(--panel);padding:0 0 12px;border-radius:12px;overflow:hidden;display:block;width:100%}.roles button[aria-pressed=true]{outline:4px solid var(--sun)}.roles svg{margin-bottom:8px}
+.brief{max-width:640px;margin:auto}.brief ul,.disc{padding-left:20px}.brief li+li,.disc li+li{margin-top:9px}
+.want{background:var(--sun);color:#1d2100;padding:16px 18px;border-radius:10px}
+details{border-top:1px solid var(--line);padding-block:12px}.sea details{border-color:#2f7480}.sea select,.sea input{color:var(--ink)}summary{cursor:pointer;font-weight:700;min-height:32px}details>*+*{margin-top:10px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pair{margin-top:8px}.pair p{display:flex;justify-content:space-between;font-size:14px}.pair i{display:block;height:15px;border-radius:0 4px 4px 0;background:var(--c);min-width:2px}.pair i.t{background:var(--ink)}
+.disc{font-size:18px;max-width:64ch}
+.slide{min-height:min(620px,calc(100vh - 160px));display:flex;align-items:center}.slide>.wrap{width:100%}
+.nav{border-top:2px solid var(--line);background:var(--bg);position:sticky;bottom:0;z-index:2}.nav .row{justify-content:space-between;padding-block:12px}
+.dots{display:flex;gap:8px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--sun)}
+.mon{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 64px;gap:5px 14px;align-items:center}.mon>b{text-align:right}.mon .t{display:flex;height:26px}.mon .t i{border-right:2px solid var(--bg);background:var(--c)}.mon .t i:last-child{border-radius:0 5px 5px 0}
+@media(max-width:600px){.mon{grid-template-columns:minmax(0,1fr) 60px;grid-auto-flow:dense}.mon .t{grid-column:1/-1;grid-row:auto;order:0}.mon>b{grid-column:2}.mon>span{grid-column:1}.mon .t{margin-bottom:8px}}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:7px}
+.facts{list-style:none;padding:0;display:grid;gap:16px}.facts b{display:block;font-size:20px;line-height:1.25}
+.join{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.join .qr{background:#fff;padding:12px;border-radius:10px;width:190px}.join .code{font-size:52px;line-height:1.1;display:block}
+.roles .rdy{border:0;padding:0 0 10px;border-radius:12px;overflow:hidden;background:#083e49;width:100%;display:block;color:#fff}.roles .rdy[aria-pressed=true]{background:var(--sun);color:#1d2100}.rdy svg{margin-bottom:8px}
+.solo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}.solo>div{background:var(--panel);border-radius:12px;padding:16px;color:var(--ink)}.solo ul{padding-left:18px}
+.rng{position:relative;height:26px;background:var(--panel);border-radius:4px}.rng i{position:absolute;top:7px;bottom:7px;background:var(--all);border-radius:4px}.rng u{position:absolute;top:2px;bottom:2px;width:4px;background:var(--ink);border-radius:2px}.adv+.adv{border-top:1px solid var(--line);padding-top:16px}@media(max-width:600px){.why .rng,.why>div.small{grid-column:1/-1}}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px}.vs p:first-child{font-size:20px;line-height:1.4}@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+</style></head><body><main id="app"></main>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+/* The Malaria Budget: rules and transmission model. No page code in here.
+   Structure follows the ideas in SPPf (S/E/clinical/asymptomatic/treated/immune, seasonal forcing,
+   nets and IRS multiplying the force of infection, imported cases, reactive case detection),
+   cut down and written afresh. EVERY effect size and cost is a placeholder for review. */
+const G = (() => {
+  const D = ['karo', 'bisana', 'selu'];
+  const NAME = {karo: 'Karo', bisana: 'Bisana', selu: 'Selu'};
+  // inc: true clinical cases per 1,000 people a year that the baseline is calibrated to
+  const DIST = {
+    karo:   {pop: 2.0e6, inc: 340, amp: .75, imp: 2},
+    bisana: {pop: 3.0e6, inc: 45,  amp: .65, imp: 3},
+    selu:   {pop: 0.8e6, inc: 1.5, amp: .60, imp: 1.2}
+  };
+  // each level: [cost $m, effect]
+  const LEVER = {
+    nets:  {name: 'Nets', donor: true,
+      // effect: share of people given new nets this year, on top of older nets still in use
+      karo: [[0,0],[1,.1642],[2,.3284],[3,.4926]], bisana: [[0,0],[.9,.1429],[1.8,.2857],[2.7,.4286]], selu: [[0,0],[.2,.1429],[.4,.2857],[.6,.4286]]},
+    treat: {name: 'Testing and treatment', donor: true,
+      karo: [[.8,.35],[1.6,.5],[2.4,.62],[3.2,.72]], bisana: [[.45,.45],[.9,.6],[1.35,.7],[1.8,.78]], selu: [[.15,.55],[.3,.7],[.45,.8],[.6,.86]]},
+    irs:   {name: 'Indoor spraying',
+      karo: [[0,0],[1,.35],[2,.65],[3,.85]], bisana: [[0,0],[.8,.2],[1.6,.4],[2.4,.6]], selu: [[0,0],[.3,.4],[.6,.7],[.9,.85]]},
+    rcd:   {name: 'Reactive case detection', // effect: investigations a year
+      karo: [[0,0],[.3,1500],[.6,3000],[.9,4500]], bisana: [[0,0],[.3,1500],[.6,3000],[.9,4500]], selu: [[0,0],[.3,500],[.6,1000],[.9,1500]]},
+    surv:  {name: 'Surveillance', // effect: share of cases reported
+      karo: [[0,.35],[.2,.5],[.4,.66],[.6,.82]], bisana: [[0,.5],[.2,.65],[.4,.76],[.6,.85]], selu: [[0,.6],[.2,.75],[.4,.85],[.6,.93]]},
+    comm:  {name: 'Community engagement', // effect: the level trust drifts towards
+      karo: [[0,.25],[.2,.5],[.4,.72],[.6,.88]], bisana: [[0,.35],[.1,.6],[.2,.75],[.3,.88]], selu: [[0,.35],[.1,.6],[.2,.75],[.3,.88]]}
+  };
+  const L = Object.keys(LEVER);
+  const START = {
+    nets: {karo: 2, bisana: 2, selu: 2}, treat: {karo: 1, bisana: 1, selu: 1}, irs: {karo: 2, bisana: 1, selu: 0},
+    rcd: {karo: 0, bisana: 0, selu: 2}, surv: {karo: 1, bisana: 1, selu: 1}, comm: {karo: 1, bisana: 1, selu: 1}
+  };
+  /* What teams choose between. Each of the nine items moves one or more district levels together. */
+  const one = (l, d) => [0, 1, 2, 3].map(i => [[l, d, i]]), nat = l => [0, 1, 2, 3].map(i => D.map(d => [l, d, i]));
+  const selu = (n, t, s, r) => [['nets', 'selu', n], ['treat', 'selu', t], ['irs', 'selu', s], ['rcd', 'selu', r]];
+  const ITEMS = {
+    netsK: {name: 'Nets', at: 'karo', set: one('nets', 'karo')}, netsB: {name: 'Nets', at: 'bisana', set: one('nets', 'bisana')},
+    seluP: {name: 'Selu programme', at: 'selu', set: [selu(1, 0, 0, 0), selu(1, 1, 0, 1), selu(2, 1, 0, 2), selu(2, 2, 2, 3)]},
+    treatK: {name: 'Testing and treatment', at: 'karo', set: one('treat', 'karo')}, treatB: {name: 'Testing and treatment', at: 'bisana', set: one('treat', 'bisana')},
+    survN: {name: 'Surveillance', at: 'all', set: nat('surv')},
+    irsK: {name: 'Indoor spraying', at: 'karo', set: one('irs', 'karo')}, irsB: {name: 'Indoor spraying', at: 'bisana', set: one('irs', 'bisana')},
+    commN: {name: 'Community engagement', at: 'all', set: nat('comm')}
+  };
+  const I = Object.keys(ITEMS);
+  const setLevel = (plan, id, n) => { const p = clone(plan); for (const [l, d, i] of ITEMS[id].set[n]) p[l][d] = i; return p; };
+  const levelOf = (plan, id) => ITEMS[id].set.findIndex(c => c.every(([l, d, i]) => plan[l][d] === i));
+  const itemCost = (id, n, year) => { let donor = 0, flex = 0; for (const [l, d, i] of ITEMS[id].set[n]) LEVER[l].donor ? donor += cost(l, d, i, year) : flex += cost(l, d, i, year); return {donor: r2(donor), delivery: r2(donor * DELIVERY), flex: r2(flex)}; };
+  // Plans saved before the nine-item board may not match any level: move each item to its nearest one by cost.
+  function snap(plan) {
+    const c = q => q.reduce((a, [l, d, i]) => a + LEVER[l][d][i][0], 0); let p = plan;
+    for (const id of I) if (levelOf(p, id) < 0) { const now = c(ITEMS[id].set[0].map(([l, d]) => [l, d, p[l][d]])), gap = ITEMS[id].set.map(q => Math.abs(c(q) - now)); p = setLevel(p, id, gap.indexOf(Math.min(...gap))); }
+    return p;
+  }
+  const NET0 = {karo: .55, bisana: .5, selu: .5}; // people with a usable net at the start
+  const TRUST0 = {karo: .5, bisana: .6, selu: .6};
+  // DELIVERY: flexible money needed to transport, store and hand out each $1 of nets, tests and medicines
+  const FIXED = 6.25, GRANT = 7, FLEX = 6.75, DELIVERY = .25, IRS_RISE = 1.15, YEARS = 4, DONOR_CUT = .85; // the donor cuts every grant before year 4
+  const PAR = {
+    latent: 1/21, clin: 1/10, asym: 1/150, treated: 1/20, wane: 1/540,
+    pClinNaive: .9, pClinImm: .12, infA: .47, netEff: .6, irsEff: .6, cfrUn: .0045, cfrTr: .0004,
+    netKeep: .6,
+    testLink: .45, // share of case reporting that depends on testing: fewer tests, fewer cases found
+    backlash: .15, // trust lost in Bisana when its nets, treatment or spraying are cut
+    rcdPeople: 20, rcdCluster: 30
+  };
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const r2 = x => Math.round(x * 100) / 100;
+
+  // One year (July to June) in one district. p gives each lever's strength by month.
+  function runYear(d, x, beta, p) {
+    const {pop, amp, imp} = DIST[d], q = PAR; p.rep = reporting(d, p);
+    let [S, Es, Er, C, A, T, R] = x;
+    const out = {cases: [], deaths: []}, impDay = imp * pop / 1000 / 365;
+    for (let m = 0; m < 12; m++) {
+      let mc = 0, md = 0;
+      const protect = (1 - q.netEff * p.nets[m]) * (1 - q.irsEff * p.irs[m]), tau = p.treat[m];
+      for (let k = 0; k < 30; k++) {
+        const seas = 1 + amp * Math.cos(2 * Math.PI * (m + k / 30 - 7) / 12); // peak at the start of February
+        const lam = beta * p.rain[m] * seas * protect * (C + .3 * T + q.infA * A) / pop;
+        const eS = q.latent * Es, eR = q.latent * Er, up = lam * q.pClinImm * A;
+        const clinical = eS * q.pClinNaive + eR * q.pClinImm + up;
+        const visits = Math.min(clinical * p.rep[m], p.rcd / 360);
+        const found = Math.min(A * .5, visits * Math.min(q.rcdPeople * q.rcdCluster * A / pop, 5));
+        const dS = -lam * S + q.wane * R, dR = -lam * R - q.wane * R + q.asym * A + q.treated * T;
+        const dC = clinical * (1 - tau) - q.clin * C;
+        const imported = impDay * (p.surge ? p.surge[m] : 1), swept = p.sweep ? p.sweep[m] * A : 0;
+        const dA = eS * (1 - q.pClinNaive) + eR * (1 - q.pClinImm) + q.clin * C - q.asym * A - up - found - swept + imported;
+        const dT = clinical * tau + found + swept - q.treated * T;
+        S += dS - imported; Es += lam * S - eS; Er += lam * R - eR; C += dC; A += dA; T += dT; R += dR;
+        const tot = S + Es + Er + C + A + T + R, f = pop / tot;
+        S *= f; Es *= f; Er *= f; C *= f; A *= f; T *= f; R *= f;
+        mc += clinical; md += clinical * (tau * q.cfrTr + (1 - tau) * q.cfrUn);
+      }
+      out.cases.push(mc); out.deaths.push(md);
+    }
+    out.rep = p.rep; out.x = [S, Es, Er, C, A, T, R];
+    return out;
+  }
+  const flat = v => Array(12).fill(v);
+  // Reporting by month: surveillance sets the level, testing moves it up or down from what was inherited.
+  const reporting = (d, p) => p.treat.map(t => Math.min(.97, p.rho * (1 - PAR.testLink + PAR.testLink * t / eff('treat', d, START.treat[d]))));
+  const useNet = t => .6 + .4 * t, accept = t => .55 + .45 * t;
+  const eff = (l, d, i) => LEVER[l][d][i][1];
+  function params(d, plan, prev, trust) {
+    const carry = prev.netCov[d] * PAR.netKeep, cov = carry + (1 - carry) * eff('nets', d, plan.nets[d]);
+    return {cov, nets: flat(0).map((_, m) => (m < 3 ? prev.netCov[d] * .85 : cov) * useNet(trust)), // campaign lands in October
+      irs: flat(eff('irs', d, plan.irs[d]) * accept(trust)), treat: flat(eff('treat', d, plan.treat[d])),
+      rain: flat(1), rcd: eff('rcd', d, plan.rcd[d]), rho: eff('surv', d, plan.surv[d])};
+  }
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  // Fit each district's transmission so the inherited plan, held steady, gives its target incidence.
+  let base = null;
+  function baseline() {
+    if (base) return base;
+    base = {x: {}, beta: {}, last: {}};
+    const st = {netCov: {}}; D.forEach(d => st.netCov[d] = NET0[d]);
+    for (const d of D) {
+      const p = params(d, START, st, TRUST0[d]), n = DIST[d].pop; let lo = .005, hi = 3, y;
+      for (let i = 0; i < 26; i++) {
+        const b = Math.sqrt(lo * hi); let x = [n * .6, 0, 0, n * .001, n * .05, 0, n * .349];
+        for (let k = 0; k < 30; k++) { y = runYear(d, x, b, p); x = y.x; }
+        if (sum(y.cases) / n * 1000 > DIST[d].inc) hi = b; else lo = b;
+        base.beta[d] = b;
+      }
+      base.x[d] = y.x; base.last[d] = pack(y);
+    }
+    return base;
+  }
+  function pack(y) {
+    const c = sum(y.cases), dd = sum(y.deaths), rho = sum(y.cases.map((v, m) => v * y.rep[m])) / c;
+    return {cases: Math.round(c), deaths: Math.round(dd), rho, repCases: Math.round(c * rho), repDeaths: Math.round(dd * (.5 + .5 * rho)),
+      monthly: y.cases.map((v, m) => Math.round(v * y.rep[m])), trueMonthly: y.cases.map(Math.round)};
+  }
+  function newGame() {
+    const b = baseline(), netCov = {};
+    D.forEach(d => netCov[d] = NET0[d]);
+    return {year: 1, grant: GRANT, x: clone(b.x), trust: clone(TRUST0), netCov, plan: clone(START), years: [], last: clone(b.last)};
+  }
+  const cost = (l, d, i, year) => r2(LEVER[l][d][i][0] * (l === 'irs' && year > 1 ? IRS_RISE : 1));
+  function money(s, plan) {
+    let donor = 0, other = 0;
+    for (const l of L) for (const d of D) { const c = cost(l, d, plan[l][d], s.year); LEVER[l].donor ? donor += c : other += c; }
+    const over = Math.max(0, donor - s.grant), delivery = donor * DELIVERY;
+    return {donor: r2(donor), donorPaid: r2(Math.min(donor, s.grant)), over: r2(over), delivery: r2(delivery), flex: r2(other + over + delivery), left: r2(FLEX - other - over - delivery)};
+  }
+  // Where a net delay leaves the biggest gap: Karo, unless only Bisana ordered nets.
+  const gapIn = plan => !plan.nets.karo && plan.nets.bisana ? 'bisana' : 'karo';
+  function event(s, plan) {
+    const left = money(s, plan).left, anyNets = plan.nets.karo + plan.nets.bisana > 0, gap = gapIn(plan);
+    const E = s.year === 1 ? {
+      id: 'rain', when: 'December, year 1', title: 'Heavy rains in Karo',
+      text: 'Rainfall is far above normal and the clinics are filling up. This year’s spraying and net campaigns are already finished. At this rate, Karo will run out of tests and medicines in January, a month before the usual peak.',
+      options: [
+        {id: 'full', cost: .6, name: 'Send full emergency supplies', note: 'Every clinic in Karo stays stocked through the season.'},
+        {id: 'half', cost: .3, name: 'Supply the largest clinics only', note: 'Smaller, more remote clinics will run short.'},
+        {id: 'raid', cost: 0, name: 'Move stock from Bisana’s clinics', note: 'Closes about a third of Karo’s gap. Bisana’s clinics will run low during their own peak.'},
+        {id: 'none', cost: 0, name: 'Hold the plan', note: 'Karo’s clinics share out what they have. Many will run out.'}]
+    } : s.year === 2 ? {
+      id: 'ship', when: 'October, year 2', title: anyNets ? 'The net shipment is late' : 'The old nets are wearing out',
+      text: anyNets ? 'Your nets are stuck at a port two countries away. They will not reach households until March, after the peak.'
+        : 'You ordered no nets for Karo or Bisana this year. District teams report that many of those already in use are torn, and the rains are close.',
+      options: [
+        {id: 'air', cost: .5, name: anyNets ? 'Pay for air freight' : 'Buy emergency nets for Karo', note: anyNets ? 'The nets arrive in November, before most of the season.' : 'Enough for some of the worst-affected villages.'},
+        {id: 'spray', cost: .4, off: plan.irs[gap] > 2 && `${NAME[gap]}’s spray teams are already at full stretch`, name: `Spray more homes in ${NAME[gap]}`, note: `There is still time before the rains. It protects ${NAME[gap]} only.`},
+        {id: 'wait', cost: 0, name: anyNets ? 'Wait, and explain the delay' : 'Do nothing more, and explain why', note: 'Costs nothing now, but communities were expecting better.'}]
+    } : s.year === 3 ? {
+      id: 'outbreak', when: 'January, year 3', title: 'An outbreak in Selu',
+      text: 'Seasonal workers have come home across the border, and clinics near the crossing are suddenly full of malaria cases. Most people carrying the parasite don’t feel ill yet. Programme manager: has the minister been told?',
+      options: [
+        {id: 'full', cost: .7, name: 'Test and treat every village near the border', note: 'Finds most infections, including people who don’t feel ill.'},
+        {id: 'part', cost: .3, name: 'Send extra follow-up teams', note: 'Tests around known cases. Some infections will be missed.'},
+        {id: 'move', cost: 0, name: 'Borrow Karo’s health workers', note: 'A fair response in Selu. Karo’s clinics are short-staffed during their peak.'},
+        {id: 'none', cost: 0, name: 'Leave it to Selu’s clinics', note: 'They treat the people who come in. The rest keep spreading it.'}]
+    } : {
+      id: 'vote', when: 'October, year 4', title: 'The minister wants spraying in Bisana',
+      text: 'The election is five weeks away. The minister wants spray teams on Bisana’s streets before people vote, and wants to know today what you will do.',
+      options: [
+        {id: 'pay', cost: .5, off: plan.irs.bisana > 2 && 'Bisana’s spray teams are already at full stretch', name: 'Pay for an extra Bisana campaign', note: 'Sprays more homes there. The minister is happy.'},
+        {id: 'move', cost: 0, off: !plan.irs.karo ? 'There are no spray teams in Karo to move' : plan.irs.bisana > 2 && 'Bisana’s spray teams are already at full stretch', name: 'Move spray teams from Karo', note: 'Karo’s spraying stops early, so fewer homes there are protected.'},
+        {id: 'promise', cost: 0, name: 'Announce it for after the election', note: 'Everyone knows the rains will have started by then. Bisana will remember.'},
+        {id: 'refuse', cost: 0, name: 'Refuse, and explain your plan', note: 'The plan stays as it is. The minister will not forget.'}]
+    };
+    E.options.forEach(o => o.blocked = o.off ? o.off : o.cost > left + 1e-9 ? 'Not enough contingency' : '');
+    return E;
+  }
+  function play(s0, plan, choice) {
+    const s = clone(s0), b = baseline(), ev = event(s, plan), m = money(s, plan), res = {};
+    const opt = ev.options.find(o => o.id === choice), anyNets = plan.nets.karo + plan.nets.bisana > 0;
+    for (const d of D) {
+      s.trust[d] += .5 * (eff('comm', d, plan.comm[d]) - s.trust[d]);
+      const p = params(d, plan, s, s.trust[d]);
+      if (s.year === 1) {
+        if (d === 'karo') {
+          if (choice !== 'calm') p.rain = p.rain.map((v, i) => i >= 4 && i <= 9 ? 1.3 : v);
+          const drop = {full: 0, raid: .11, half: .08, none: .17}[choice] || 0;
+          p.treat = p.treat.map((v, i) => i >= 6 && i <= 9 ? v - drop : v);
+        }
+        if (d === 'bisana' && choice === 'raid') p.treat = p.treat.map((v, i) => i >= 6 && i <= 9 ? v - .2 : v);
+      } else if (s.year === 2) {
+        const old = s.netCov[d] * PAR.netKeep;
+        if (anyNets && choice !== 'air' && choice !== 'calm') p.nets = p.nets.map((v, i) => i >= 3 && i < 8 ? Math.min(v, old * useNet(s.trust[d])) : v);
+        if (!anyNets && choice === 'air' && d === 'karo') { p.cov += .1; p.nets = p.nets.map((v, i) => i >= 4 ? v + .1 * useNet(s.trust[d]) : v); }
+        if (choice === 'spray' && d === gapIn(plan)) p.irs = p.irs.map((v, i) => i >= 4 ? Math.min(.9, v + (d === 'karo' ? .14 : .1)) : v);
+        if (choice === 'wait') s.trust[d] = Math.max(.1, s.trust[d] - .08);
+      } else if (s.year === 3) {
+        if (d === 'selu' && choice !== 'calm') { p.surge = flat(1).map((v, i) => i >= 5 && i <= 7 ? 14 : 1); p.sweep = flat(0).map((v, i) => i >= 6 && i <= 9 ? {full: .03, part: .01, move: .018, none: 0}[choice] : 0); }
+        if (d === 'karo' && choice === 'move') p.treat = p.treat.map((v, i) => i >= 6 && i <= 8 ? v - .07 : v);
+      } else {
+        const up = {pay: .15, move: .15}[choice] || 0;
+        if (d === 'bisana' && up) p.irs = p.irs.map((v, i) => i >= 4 ? Math.min(.9, v + up) : v);
+        if (d === 'karo' && choice === 'move') p.irs = p.irs.map((v, i) => i >= 4 ? Math.max(0, v - .2) : v);
+        if (d === 'bisana' && choice === 'promise') s.trust[d] = Math.max(.1, s.trust[d] - .15);
+      }
+      const y = runYear(d, s.x[d], b.beta[d], p);
+      s.x[d] = y.x; s.netCov[d] = p.cov; res[d] = pack(y);
+    }
+    const backlash = below(plan)[1] || choice === 'raid';
+    if (backlash) s.trust.bisana = Math.max(.1, s.trust.bisana - PAR.backlash);
+    const spent = opt ? opt.cost : 0, spentShare = m.donorPaid / s.grant, claw = spentShare < .9 ? r2(s.grant - m.donorPaid) : 0;
+    s.years.push({year: s.year, plan: clone(plan), choice, choiceName: opt ? opt.name : '', eventTitle: ev.title, backlash, money: {...m, event: spent, returned: r2(m.left - spent), grant: s.grant, claw}, res, before: s.last, trust: clone(s.trust)});
+    s.last = res; s.plan = clone(plan); s.grant = r2((s.grant - claw) * (s.year === 3 ? DONOR_CUT : 1)); s.year++;
+    return s;
+  }
+  // The comparison run: keep the inherited plan, meet each event as well as its contingency allows.
+  function trim(s, plan) {
+    let q = clone(plan);
+    while (money(s, q).left < -1e-9) {
+      let top = null;
+      for (const id of I) { const n = levelOf(q, id), c = itemCost(id, n, s.year), f = c.flex + (money(s, q).over ? c.donor : 0); if (n && f && (!top || f > top[0])) top = [f, id, n]; }
+      if (!top) break; q = setLevel(q, top[1], top[2] - 1);
+    }
+    return q;
+  }
+  const SAFE = [['full', 'half', 'none'], ['air', 'spray', 'wait'], ['full', 'part', 'none'], ['refuse']];
+  function carry(plan, years = YEARS) {
+    let s = newGame();
+    for (let k = 0; k < years; k++) { const p = trim(s, k ? s.plan : plan), e = event(s, p); s = play(s, p, SAFE[k].find(i => !e.options.find(o => o.id === i).blocked)); }
+    return s;
+  }
+  const rollover = years => carry(START, years);
+  // Which single decisions mattered most: replay the whole game with one decision undone from that year on.
+  function replay(years, change) {
+    let s = newGame(); years.forEach((y, k) => { const [p, c] = change(k, y.plan, y.choice); s = play(s, p, c); }); return s;
+  }
+  const deathsIn = s => s.years.reduce((a, y) => a + D.reduce((b, d) => b + y.res[d].deaths, 0), 0);
+  function turning(years) {
+    const you = deathsIn({years}), out = [];
+    let prev = START, sim = newGame();
+    years.forEach((y, k) => {
+      for (const id of I) { const a = levelOf(prev, id), b = levelOf(y.plan, id); if (a !== b) out.push({year: k + 1, id, from: a, to: b, saved: deathsIn(replay(years, (j, p, c) => [j >= k && levelOf(p, id) === b ? setLevel(p, id, a) : p, c])) - you}); }
+      // an event choice is judged against the best other option the team could afford
+      const alts = event(sim, y.plan).options.filter(o => !o.blocked && o.id !== y.choice).map(o => ({year: k + 1, event: y.eventTitle, did: y.choiceName, instead: o.name, saved: deathsIn(replay(years, (j, p, c) => [p, j === k ? o.id : c])) - you})).sort((a, b) => a.saved - b.saved);
+      if (alts.length) out.push(alts[0]);
+      sim = play(sim, y.plan, y.choice); prev = y.plan;
+    });
+    return out.sort((a, b) => Math.abs(b.saved) - Math.abs(a.saved));
+  }
+  /* The modelling team. They use this game's own model with one wrong assumption: that every net is used and every home
+     accepts spraying. Their ranges widen when surveillance is weak. 'truth' is kept for the ending. */
+  function project(s, plan, ideal) {
+    const b = baseline(), n = YEARS - s.year + 1, out = {};
+    for (const d of D) {
+      let x = s.x[d], tr = s.trust[d], st = {netCov: {...s.netCov}}, deaths = 0, cases = 0, last = 0;
+      for (let i = 0; i < n; i++) { tr += .5 * (eff('comm', d, plan.comm[d]) - tr); const p = params(d, plan, st, ideal ? 1 : tr), y = runYear(d, x, b.beta[d], p); x = y.x; st.netCov[d] = p.cov; deaths += sum(y.deaths); last = sum(y.cases); cases += last; }
+      out[d] = {deaths, cases, last};
+    }
+    out.deaths = D.reduce((a, d) => a + out[d].deaths, 0); return out;
+  }
+  function ask(s, q) {
+    const p = s.plan, tot = k => D.reduce((a, d) => a + s.last[d][k], 0), share = tot('repCases') / tot('cases'), w = .1 + .55 * (1 - share);
+    const real = project(s, p, false), idea = project(s, p, true), band = v => [v * (1 - w), v * (1 + w)].sort((a, b) => a - b);
+    const change = alt => { const t = project(s, alt, false), m = project(s, alt, true); return {truth: t.deaths - real.deaths, est: (m.deaths / idea.deaths - 1) * real.deaths}; };
+    const a = {q, year: s.year, years: YEARS - s.year + 1, w};
+    if (q === 'spray') { const on = levelOf(p, 'irsK') > 0, c = change(setLevel(p, 'irsK', on ? 0 : 2)); return {...a, on, ...c, range: band(c.est)}; }
+    if (q === 'selu') { const f = alt => { const t = project(s, alt, false).selu.last, m = project(s, alt, true).selu.last; return {truth: t, est: m, range: band(m)}; }; return {...a, keep: f(p), high: f(setLevel(p, 'seluP', 3))}; }
+    if (q === 'missing') return {...a, rows: D.map(d => ({d, reported: s.last[d].repCases, truth: s.last[d].cases, range: [Math.max(s.last[d].repCases, s.last[d].cases * (1 - w * .6)), s.last[d].cases * (1 + w * .6)]}))};
+    const all = (id, k) => { const c = itemCost(id, k, s.year); return c.donor + c.delivery + c.flex; };
+    return {...a, rows: I.filter(id => id !== 'survN' && levelOf(p, id) < 3).map(id => { const k = levelOf(p, id), c = change(setLevel(p, id, k + 1)), m = (all(id, k + 1) - all(id, k)) * a.years; return {id, to: k + 1, est: Math.max(0, -c.est / m), truth: -c.truth / m, range: band(Math.max(0, -c.est / m))}; }).sort((x, y) => y.est - x.est)};
+  }
+  /* Looking back: splits the change in recorded deaths into causes by replaying the year with one thing changed at a time.
+     'calm' is a year with no event; in year 1, 'full' keeps the rains but removes the shortage. */
+  function explain(years, k) {
+    let s = newGame(); for (let i = 0; i < k; i++) s = play(s, years[i].plan, years[i].choice);
+    const y = years[k], prev = s.plan, run = (p, c) => play(s, p, c).last, now = run(y.plan, y.choice), was = s.last;
+    const f = r => .5 + .5 * r.rho, all = (r, key) => D.reduce((a, d) => a + r[d][key], 0), dd = (a, b) => D.reduce((q, d) => q + f(was[d]) * (b[d].deaths - a[d].deaths), 0);
+    const calm = run(prev, 'calm'), season = k ? calm : run(prev, 'full'), mine = run(y.plan, k ? 'calm' : 'full');
+    const steps = [k ? [k > 1 ? 'Knock-on effects from earlier years' : 'Knock-on effects from year 1', dd(was, calm)] : ['The heavy rains', dd(was, season)], ['Your plan', dd(season, mine)],
+      [['The shortage', 'The net problem', 'The Selu outbreak', 'The minister’s request'][k] + ', and your response', dd(mine, now)], ['How completely deaths were recorded', D.reduce((a, d) => a + now[d].deaths * (f(now[d]) - f(was[d])), 0)]];
+    const items = I.filter(id => levelOf(y.plan, id) !== levelOf(prev, id)).map(id => { const r = run(setLevel(y.plan, id, levelOf(prev, id)), y.choice);
+      return {id, from: levelOf(prev, id), to: levelOf(y.plan, id), deaths: all(now, 'deaths') - all(r, 'deaths'), rep: all(now, 'repCases') / all(r, 'repCases') - 1, selu: now.selu.cases / r.selu.cases - 1}; }).sort((a, b) => a.deaths - b.deaths);
+    return {steps, items, total: all(now, 'repDeaths') - all(was, 'repDeaths'), rep: all(now, 'repCases') / all(was, 'repCases') - 1, real: all(now, 'cases') / all(was, 'cases') - 1};
+  }
+  const below = plan => D.map(d => ['nets', 'treat', 'irs'].some(l => plan[l][d] < START[l][d]));
+  // Cost per death averted over two years for one step up from the inherited plan, no events.
+  function valueTable() {
+    const b = baseline(), run = plan => { const s = newGame(); let t = 0;
+      for (const d of D) { let x = s.x[d], st = {netCov: {...s.netCov}}; for (let i = 0; i < 2; i++) { const p = params(d, plan, st, TRUST0[d]), y = runYear(d, x, b.beta[d], p); x = y.x; st.netCov[d] = p.cov; t += sum(y.deaths); } } return t; };
+    const ref = run(START);
+    return ['treatK', 'netsK', 'irsK', 'treatB', 'irsB', 'netsB', 'seluP'].map(id => {
+      const n = levelOf(START, id), sumC = k => { const q = itemCost(id, k, 1); return q.donor + q.delivery + q.flex; }, p = setLevel(START, id, n + 1), c = (sumC(n + 1) - sumC(n)) * 2, a = ref - run(p);
+      return {name: ITEMS[id].name + (NAME[ITEMS[id].at] && id !== 'seluP' ? ', ' + NAME[ITEMS[id].at] : ''), cost: r2(c / 2), averted: a, per: a > 10 ? c * 1e6 / a : Infinity};
+    }).sort((p, q) => p.per - q.per);
+  }
+  /* Phone codes: four letters carrying the few facts private briefs depend on, so no server is needed. */
+  const AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const chk = v => (v * 37 + (v >> 3) * 11 + 173) & 63;
+  function facts(s) {
+    if (s.year === 1) return {year: 1};
+    const y = s.years.at(-1);
+    return {year: s.year, claw: y.money.claw > 0, rep: Math.max(0, Math.min(15, Math.round(y.res.karo.rho * 20) - 4)), seluUp: y.res.selu.repCases > y.before.selu.repCases,
+      karoUp: y.res.karo.repCases > y.before.karo.repCases, poor: s.year === 4 ? y.choice === 'none' : !['full', 'air'].includes(y.choice), cut: below(y.plan).map((c, i) => c || (i === 1 && y.backlash)), low: y.trust.karo < .45};
+  }
+  // 20 bits: year (2), facts (12), check (6)
+  const MASK = 0b10110011100011110101;
+  function encode(f) {
+    let v = f.year - 1; if (f.year > 1) [f.claw, f.rep & 1, f.rep & 2, f.rep & 4, f.rep & 8, f.seluUp, f.karoUp, f.poor, ...f.cut, f.low].forEach((b, i) => { if (b) v |= 1 << (i + 2); });
+    const w = ((v << 6) | chk(v)) ^ MASK; let o = '';
+    for (let i = 0; i < 4; i++) o += AB[(w >> (15 - 5 * i)) & 31];
+    return o;
+  }
+  function decode(c) {
+    c = c.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 4) return null;
+    let w = 0; for (const h of c) { const i = AB.indexOf(h); if (i < 0) return null; w = w << 5 | i; }
+    w ^= MASK; const v = w >> 6; if ((w & 63) !== chk(v)) return null;
+    const b = i => !!(v >> i & 1), year = (v & 3) + 1; if (year === 1) return v ? null : {year};
+    return {year, claw: b(2), rep: b(3) + 2 * b(4) + 4 * b(5) + 8 * b(6), seluUp: b(7), karoUp: b(8), poor: b(9), cut: [b(10), b(11), b(12)], low: b(13)};
+  }
+  return {D, L, I, ITEMS, setLevel, levelOf, itemCost, snap, NAME, DIST, LEVER, START, FIXED, GRANT, FLEX, DELIVERY, PAR, clone, r2, baseline, newGame, cost, money, event, YEARS, trim, carry, turning, ask, play, explain, rollover, below, valueTable, facts, encode, decode};
+})();
+if (typeof module !== 'undefined') module.exports = G;
+
+</script>
+<script>
+{
+const $ = i => document.getElementById(i), app = $('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const n0 = v => Math.round(v).toLocaleString('en-US'), usd = v => '$' + (+v.toFixed(2)).toFixed(v * 10 % 1 > .001 && v * 10 % 1 < .999 ? 2 : 1) + 'm';
+const total = (r, k) => G.D.reduce((a, d) => a + r[d][k], 0);
+const pct = (a, b) => Math.round((a / b - 1) * 100);
+const LV = ['Off', 'Low', 'Medium', 'High'];
+const WHAT = {
+  nets: ['Prevents infections', 'New nets add to older ones, but about four in ten wear out each year. They only work if people sleep under them.'],
+  treat: ['Prevents deaths', 'Does less to reduce spread. Clinics that run short of tests also miss cases.'],
+  irs: ['Prevents infections, this year only', 'Fast and visible. Protection ends when spraying stops.'],
+  seluP: ['Stops the last cases spreading', 'Nets, clinics and teams who test around each reported case, all in Selu.'],
+  survN: ['Shows you more of what’s happening', 'Finds cases that were already there, so reported numbers rise.'],
+  commN: ['Gets nets used and sprayers let in', 'Builds trust slowly. Works through nets and spraying, not on its own.']
+};
+const kind = id => /^(nets|treat|irs)/.test(id) ? id.slice(0, -1) : id;
+const mil = v => v >= 1e6 ? (v / 1e6).toFixed(1) + ' million people' : n0(Math.round(v / 1e4) * 1e4) + ' people';
+// What a level buys, in things you could count. Surveillance and community work say what is done, not what it achieves.
+function buys(id, n) {
+  const k = kind(id), d = G.ITEMS[id].at, pop = d === 'all' ? 0 : G.DIST[d].pop;
+  if (k === 'nets') return n ? `New nets for ${mil(pop * G.LEVER.nets[d][n][1])}` : 'No new nets';
+  if (k === 'irs') return n ? `Sprays the homes of ${mil(pop * G.LEVER.irs[d][n][1])}` : 'No spraying';
+  if (k === 'treat') return `Reaches ${Math.round(G.LEVER.treat[d][n][1] * 100)}% of people who fall ill`;
+  return {seluP: ['Basic clinics and a few nets', 'Clinics, fewer nets, 500 case follow-ups', 'Clinics, nets, 1,000 case follow-ups', 'Better clinics, spraying, 1,500 case follow-ups'],
+    survN: ['Clinics report when they can', 'Monthly paper reports', 'Weekly reports from most clinics', 'Weekly digital reports from every clinic'],
+    commN: ['Radio messages only', 'Visits to some villages', 'Regular visits in every district', 'Trained volunteers in most villages']}[k][n];
+}
+const itemName = id => G.ITEMS[id].name + (/K$|B$/.test(id) ? ` in ${G.NAME[G.ITEMS[id].at]}` : '');
+const priced = c => [c.donor ? `${usd(c.donor)} donor + ${usd(c.delivery)} delivery` : '', c.flex || !c.donor ? `${usd(c.flex)} flexible` : ''].filter(Boolean).join(' + ');
+const ROLES = {
+  manager: {name: 'Programme manager', skin: '#7a4a2e', top: '#d8412f', hair: '#1d1614', kind: 0},
+  finance: {name: 'Finance lead', skin: '#a86f48', top: '#28527a', hair: '#2b1a12', kind: 1},
+  surv: {name: 'Surveillance lead', skin: '#5e3823', top: '#e9efe9', hair: '#f6b21a', kind: 2},
+  liaison: {name: 'District liaison', skin: '#8d5a3a', top: '#5d8a3a', hair: '#191412', kind: 3}
+};
+const face = r => { const {skin, top, hair, kind} = ROLES[r];
+  return `<svg viewBox="0 0 200 170" aria-hidden="true"><rect width="200" height="170" fill="${['#f3b431','#9fb4ea','#0f6a78','#f08a72'][kind]}"/>${
+  kind === 1 ? `<path d="M55 60Q52 8 100 8T145 60V118H55Z" fill="${hair}"/>` : kind === 3 ? `<circle cx="100" cy="48" r="47" fill="${hair}"/>` : ''}
+  <path d="M22 170Q28 122 84 116H116Q172 122 178 170Z" fill="${top}"/><path d="M116 116Q172 122 178 170H132Q134 136 108 118Z" fill="#0002"/>
+  <path d="M84 92H116V118Q100 134 84 118Z" fill="${skin}"/><path d="M84 100Q100 114 116 98V108Q100 120 84 110Z" fill="#0003"/>
+  <path d="M68 58Q68 26 100 26T132 58Q132 102 100 104Q68 102 68 58Z" fill="${skin}"/><path d="M108 27Q132 32 132 58Q132 100 102 104Q122 88 118 58Q118 38 108 27Z" fill="#0002"/>${
+  kind === 0 ? `<path d="M66 58Q62 18 100 18T134 58Q128 38 100 38T66 58Z" fill="${hair}"/><path d="M92 122L100 134L108 122L104 170H96Z" fill="#fff"/>` :
+  kind === 1 ? `<path d="M66 56Q74 28 104 30Q86 40 66 56ZM134 58Q130 34 104 30Q116 44 134 58Z" fill="${hair}"/>` :
+  kind === 2 ? `<path d="M64 52Q56 8 100 6T136 52Q100 28 64 52Z" fill="${hair}"/><path d="M118 14Q150-4 152 20Q148 34 128 30Z" fill="#d8931a"/><path d="M66 48Q100 24 134 48" fill="none" stroke="#d8412f" stroke-width="5"/>` :
+  `<path d="M66 56Q76 32 100 34T134 56Q136 22 100 20T66 56Z" fill="${hair}"/>`}
+  <g fill="#1a1010"><circle cx="87" cy="62" r="3.6"/><circle cx="113" cy="62" r="3.6"/></g><path d="M89 82Q100 90 111 82" fill="none" stroke="#1a1010" stroke-width="3" stroke-linecap="round"/>${
+  kind === 1 ? '<g fill="none" stroke="#1a1010" stroke-width="3"><circle cx="86" cy="62" r="11"/><circle cx="114" cy="62" r="11"/><path d="M97 62h6"/></g>' : ''}</svg>`; };
+const hut = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="6" cy="17" rx="22" ry="4" fill="#0002"/><path d="M-13 0H13V16H-13Z" fill="#fbe7c0"/><path d="M4 0H13V16H4Z" fill="#dfbd82"/><path d="M-20 1Q-6-9 0-20Q6-9 20 1Z" fill="#8a4b1f"/><path d="M0-20Q6-9 20 1H5Z" fill="#6d3814"/><path d="M-5 5H2V16H-5Z" fill="#5b3016"/></g>`;
+const tower = (x, y, w, h, c) => `<g><path d="M${x} ${y - h}h${w}v${h}h${-w}Z" fill="${c}"/><path d="M${x + w * .62} ${y - h}h${w * .38}v${h}h${-w * .38}Z" fill="#0002"/>${Array.from({length: Math.floor(h / 13)}, (_, i) => `<path d="M${x + 4} ${y - h + 6 + i * 13}h${w * .42}v5h${-w * .42}Z" fill="#fff9"/>`).join('')}</g>`;
+function map(r, truth) {
+  const pos = {karo: [150, 300], bisana: [440, 355], selu: [470, 135]};
+  return `<svg viewBox="0 0 640 510" role="img" aria-label="Map of three districts. ${r ? G.D.map(d => G.NAME[d] + ': ' + n0(r[d].repCases) + ' reported cases').join('. ') : 'Karo in the west, Bisana in the south-east, Selu in the north-east'}">
+  <path d="M70 134C130 74 230 64 300 84C390 54 510 54 590 114C612 164 602 204 582 244C612 314 592 404 512 454C432 494 352 484 282 454C192 484 102 444 72 354C42 274 52 194 70 134Z" fill="#063741"/>
+  <path d="M60 120C120 60 220 50 290 70L310 200C300 300 330 360 270 440C180 470 90 430 60 340C30 260 40 180 60 120Z" fill="var(--karo)"/>
+  <path d="M290 70C380 40 500 40 580 100C600 150 590 190 570 230C480 240 400 230 310 200Z" fill="var(--selu)"/>
+  <path d="M310 200C400 230 480 240 570 230C600 300 580 390 500 440C420 480 340 470 270 440C330 360 300 300 310 200Z" fill="var(--bisana)"/>
+  <path d="M345 73Q372 28 402 62Q430 24 462 58Q495 32 528 74Q470 100 345 73Z" fill="#7f97d6"/><path d="M402 62Q430 24 462 58Q440 62 430 82ZM495 48Q512 50 528 74L500 82Z" fill="#6b84c6"/>
+  <path d="M205 60C190 120 250 150 225 210S120 270 135 340S110 400 128 442" fill="none" stroke="#2a93a5" stroke-width="13" stroke-linecap="round"/><path d="M205 60C190 120 250 150 225 210S120 270 135 340S110 400 128 442" fill="none" stroke="#7cc9d4" stroke-width="3"/>
+  <g fill="#d59412"><ellipse cx="180" cy="236" rx="34" ry="8"/><ellipse cx="92" cy="360" rx="25" ry="7"/></g>
+  ${hut(98, 138, .95)}${hut(140, 122, .75)}${hut(262, 250, .85)}${hut(232, 405, .95)}${hut(82, 210, .8)}
+  ${tower(498, 312, 24, 66, '#fbd9cc')}${tower(526, 312, 20, 44, '#d9604a')}${tower(474, 312, 20, 38, '#c65540')}${tower(549, 312, 16, 28, '#fbd9cc')}
+  <path d="M572 124V176M560 136H584" stroke="#22345f" stroke-width="5"/><path d="M560 128h36v15h-36Z" fill="#fff"/>
+  ${G.D.map(d => { const [x, y] = pos[d], q = r && r[d], R = q ? Math.sqrt(q.repCases) * .105 : 0;
+    return `${q ? `<circle cx="${x + (d === 'karo' ? 35 : d === 'bisana' ? -62 : -40)}" cy="${y + (d === 'selu' ? -4 : 0)}" r="${Math.max(R, 3)}" fill="#a51f14" opacity=".82"/>${truth ? `<circle cx="${x + (d === 'karo' ? 35 : d === 'bisana' ? -62 : -40)}" cy="${y + (d === 'selu' ? -4 : 0)}" r="${Math.max(Math.sqrt(q.cases) * .105, 4)}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 6"/>` : ''}` : ''}
+    <text x="${d === 'karo' ? (q ? 185 : 252) : d === 'bisana' ? 494 : 490}" y="${d === 'karo' ? (q ? 296 : 330) : d === 'selu' ? 146 : 366}" text-anchor="middle" font-size="31" font-weight="800" fill="${d === 'karo' && q ? '#fff' : '#132126'}">${G.NAME[d]}</text>
+    ${q ? `<text x="${d === 'karo' ? (q ? 185 : 252) : d === 'bisana' ? 494 : 490}" y="${d === 'karo' ? 322 : d === 'selu' ? 172 : 392}" text-anchor="middle" font-size="22" font-weight="600" fill="${d === 'karo' ? '#fff' : '#132126'}">${n0(q.repCases)}</text>` : ''}`; }).join('')}</svg>`;
+}
+
+/* ---------- state ---------- */
+const KEY = 'malaria-budget-v1', PN = {context: 'Briefing', roles: 'Roles', model: 'Modellers', plan: 'Negotiate', event: 'Event', results: 'Results'}, PH = Object.keys(PN), phs = y => PH.filter(p => p !== 'model' || y > 2),
+  AIM = {context: [4, 2, 2, 2], roles: [4, 2, 2, 2], model: [0, 0, 3, 2], plan: [5, 5, 5, 5], event: [2, 2, 2, 2], results: [2, 2, 2, 2]}; // suggested minutes
+let S = {game: null, phase: 'context', slide: 0, ready: [], clock: false, solo: false, plan: null, objs: [], times: {}, t0: 0, end: 0, draft: {role: 'manager', text: ''}, phone: {role: '', code: ''}};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const view = () => location.hash.slice(1).split('-')[0];
+function phase(p) {
+  const now = Date.now(), g = S.game, k = p === 'results' || p === 'debrief' ? null : p;
+  const yr = S.phase === 'results' ? g.year - 1 : g.year;
+  if (S.t0) { const id = (S.phase === 'event' && p === 'results' ? g.year - 1 : yr) + '-' + S.phase; S.times[id] = (S.times[id] || 0) + (now - S.t0) / 1000; }
+  S.phase = p; S.t0 = p === 'debrief' ? 0 : now; S.slide = 0; S.ready = []; S.clock = false; S.pick = ''; S.qs = []; if (p !== 'event') S.lock = null;
+  save(); draw(); scrollTo(0, 0);
+}
+function startClock() { const k = S.game.year + '-roles', now = Date.now(); S.times[k] = (S.times[k] || 0) + (now - S.t0) / 1000; S.t0 = now; S.end = now + 3e5; S.clock = true; S.good = G.money(S.game, S.plan).left >= -1e-9 ? G.clone(S.plan) : null; save(); draw(); }
+// Time's up: the board goes in as it stands. If it is overspent, the last affordable version goes in instead.
+function timeUp() {
+  const g = S.game, board = S.plan, ok = q => G.money(g, q).left >= -1e-9; let q = board, trimmed = false;
+  if (!ok(board)) {
+    q = S.good && G.clone(S.good);
+    if (!q) { trimmed = true; q = G.trim(g, board); }
+  }
+  S.lock = {over: q !== board, trimmed, diff: G.I.filter(id => G.levelOf(q, id) !== G.levelOf(board, id)).map(id => `${itemName(id)}: ${lvName(id, G.levelOf(q, id))}, not ${lvName(id, G.levelOf(board, id))}`)};
+  S.plan = q; phase('event');
+}
+const lvName = (id, i) => !i && /^(treat|selu|surv|comm)/.test(id) ? 'Minimum' : LV[i];
+const lockNote = () => !S.lock ? '' : `<div class="want stackv"><p><b>Time ran out.</b> ${!S.lock.over ? 'The plan went in as it stood.' : S.lock.trimmed ? 'You were overspent, so the Treasury made its own cuts:' : 'You were overspent, so the Treasury took your last affordable version:'}</p>${S.lock.over ? `<ul style="padding-left:20px">${S.lock.diff.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`;
+function start(solo) { S = {...S, lock: null, pick: '', advice: [], qs: [], ended: false, objOpen: false, solo: !!solo, slide: 0, ready: [], clock: false, game: G.newGame(), phase: 'context', plan: G.clone(G.START), objs: [], times: {}, t0: Date.now(), draft: {role: 'manager', text: ''}}; save(); location.hash = 'table'; draw(); }
+
+/* ---------- pieces ---------- */
+const codeOf = () => G.encode(G.facts(S.game));
+const bar = () => { const y = S.phase === 'results' || S.phase === 'debrief' ? S.game.year - 1 : S.game.year;
+  return `<div class="sea"><div class="wrap"><header class="bar"><b>The Malaria Budget</b>${S.phase === 'debrief' ? `<span>End of year ${y}</span>` : `<div class="row"><span>Year ${y}</span><ol class="steps">${phs(y).map(p => `<li ${p === S.phase ? 'aria-current="step"' : ''}>${PN[p]}</li>`).join('')}</ol></div>${S.phase === 'roles' || S.phase === 'plan' ? `<span>Phone code <span class="code">${codeOf()}</span></span>` : ''}`}</header></div></div>`; };
+const bisana = y => y.backlash ? press('“They forgot about us”: anger in Bisana over malaria cuts', (y.choice === 'raid' ? 'Clinics ran low after medicines were sent to Karo.' : 'Residents say services were reduced without warning.') + ' Two MPs have written to the minister.') : '';
+const press = (h, sub) => `<div class="press"><p>The National Courier</p><h3>${h}</h3>${sub ? `<p>${sub}</p>` : ''}</div>`;
+function headline(y) {
+  const p = pct(total(y.res, 'repCases'), total(y.before, 'repCases')), moreSurv = G.D.some(d => y.res[d].rho > y.before[d].rho + .02);
+  if (p > 2) return press(`Malaria cases rise ${p}% as opposition asks where the money went`, moreSurv ? 'The ministry says it is now counting cases it used to miss. Critics call that an excuse.' : y.year === 1 ? 'The ministry blames the weather.' : 'The ministry blames rising costs and says it is working with less each year.');
+  if (p < -2) return press(`Malaria cases fall ${-p}%`, 'A Treasury source asks whether the programme still needs all of its budget.');
+  return press('Malaria numbers flat as ministry defends its strategy', 'Officials say holding steady was an achievement this year.');
+}
+const nmsp = () => `<details><summary>Look up the National Malaria Strategic Plan</summary><p>Signed by your predecessors. You are now one year in, with four years left. By the end of year 4, the plan commits the country to:</p><ul class="disc"><li>Halve recorded malaria deaths, from ${n0(total(G.baseline().last, 'repDeaths'))} to ${n0(total(G.baseline().last, 'repDeaths') / 2)} a year.</li><li>End local transmission in Selu.</li><li>Give everyone at risk access to prevention, testing and treatment.</li></ul><p>It does not say what to do if the budget cannot cover all three.</p></details>`;
+
+/* ---------- laptop screens ---------- */
+/* ---------- briefing slides: shared by everyone, no clock ---------- */
+const ds = f => G.D.map(f).join('');
+function moneyChart() {
+  const g = S.game, y = g.years.at(-1), pl = g.plan, yr = y ? y.year : 1;
+  const m = y ? y.money : G.money(g, pl), left = y ? m.returned : m.left;
+  const c = (l, d) => G.cost(l, d, pl[l][d], yr), nw = l => [[l === 'surv' ? 'Surveillance' : 'Community engagement', [['var(--all)', G.r2(G.D.reduce((a, d) => a + c(l, d), 0))]]]];
+  const rows = [...['nets', 'treat', 'irs'].map(l => [G.LEVER[l].name, ['karo', 'bisana'].map(d => [`var(--${d})`, c(l, d)])]), ['Selu programme', [['var(--selu)', G.r2(['nets', 'treat', 'irs', 'rcd'].reduce((a, l) => a + c(l, 'selu'), 0))]]], ...nw('surv'), ...nw('comm')];
+  const bar = (n, seg, tot) => `<span>${n}</span><div class="t">${seg.filter(s => s[1]).map(([d, v]) => `<i style="--c:${d};width:${v / 8 * 100}%"></i>`).join('')}</div><b>${usd(tot)}</b>`;
+  return `<div class="mon">${bar('Salaries and contracts', [['var(--soft)', G.FIXED]], G.FIXED)}${bar('Delivering donor goods', [['var(--soft)', m.delivery || 0]], m.delivery || 0)}${rows.map(([n, s]) => bar(n, s, s.reduce((a, q) => a + q[1], 0))).join('')}${y && y.money.event ? bar('Emergency response', [['var(--bad)', y.money.event]], y.money.event) : ''}${bar(y ? 'Returned to the Treasury' : 'Contingency', [['var(--line)', left]], left)}</div><p class="key">${ds(d => `<span style="--c:var(--${d})">${G.NAME[d]}</span>`)}<span style="--c:var(--all)">Nationwide</span></p>`;
+}
+function caseCharts() {
+  const g = S.game, y = g.years.at(-1), r = g.last;
+  return `<div class="three">${ds(d => `<div class="dist stackv" style="--c:var(--${d})"><h3>${G.NAME[d]}</h3><p><span class="num">${n0(r[d].repCases)}</span> reported cases<br><span class="soft">${n0(r[d].repDeaths)} recorded deaths${y ? `, was ${n0(y.before[d].repDeaths)}` : ''}</span></p>${lines(d, y || {res: r, before: null})}</div>`)}</div><p class="small soft">Reported cases each month, July to June. ${y ? 'Dashed line: the year before. ' : ''}Each district has its own scale.</p>`;
+}
+function expect(g, y, carry) {
+  const claw = y.money.claw ? ` ${usd(y.money.claw)} of that is because too much went unspent last year.` : '', rec = n0(total(g.last, 'repDeaths')), goal = n0(total(G.baseline().last, 'repDeaths') / 2);
+  const plan = [carry < 0 ? `Last year’s plan is now ${usd(-carry)} over budget` : `Last year’s plan would leave ${usd(carry)} in contingency`, carry < 0 ? 'Something has to go before you can submit it.' : 'That is what you would have for surprises if you changed nothing.'];
+  return {2: [['Spraying costs 15% more', 'The contractor has raised prices in every district, for good.'], [`The donor grant is ${usd(g.grant)}`, claw ? 'It has been cut.' + claw : 'It is unchanged.'], plan, ['Everyone has new private information', 'You will get a new code on the next screen.']],
+    3: [['You now have a modelling team', 'They can answer two questions before you plan. Choose them well.'], [`The donor grant is ${usd(g.grant)}`, claw ? 'It has been cut.' + claw : 'It is unchanged this year.'], plan, ['You are halfway', `Recorded deaths are at ${rec} a year. The strategic plan says ${goal} by the end of next year.`]],
+    4: [[`The donor grant falls to ${usd(g.grant)}`, 'The donor has cut every country’s grant by 15%.' + claw], ['There is an election in November', 'Expect to hear from the minister.'], plan, ['This is the last year of the strategic plan', `Recorded deaths are at ${rec} a year. The target is ${goal}.`]]}[g.year];
+}
+function slides() {
+  const g = S.game, r = g.last, y = g.years.at(-1), dd = n0(total(r, 'repDeaths')), fact = a => `<ul class="facts">${a.map(([h, p]) => `<li><b>${h}</b>${p}</li>`).join('')}</ul>`;
+  const money = {b: `<div class="two top"><div class="stackv"><h2>${y ? `Where your money went in year ${y.year}` : 'Where last year’s $20m went'}</h2><p>${y ? `You spent ${usd(y.money.donorPaid)} of the ${usd(y.money.grant)} donor grant and ${usd(G.FLEX - y.money.returned)} of your ${usd(G.FLEX)} flexible money.` : `${usd(G.FIXED)} went on salaries and contracts you can’t change. A donor gave ${usd(G.GRANT)} that can only buy nets, tests and medicines. That left ${usd(G.FLEX)} of flexible money.</p><p><b>Donated goods aren’t free.</b> Every $1 of them needs $0.25 of flexible money for transport, storage and staff.`}</p><p>${y ? `This is also your starting point for year ${g.year}.` : 'You start from this same plan. To add something, you have to cut something.'}</p></div><div class="stackv">${moneyChart()}</div></div>`};
+  if (y) { const carry = G.money(g, g.plan).left; return [money,
+    {b: `<div class="stackv big"><h2>What happened to malaria in year ${y.year}</h2>${caseCharts()}</div>`},
+    {sea: 1, b: `<div class="two"><div class="stackv big"><h1>What to expect in year ${g.year}</h1>${headline(y)}${bisana(y)}</div>${fact(expect(g, y, carry))}</div>`}]; }
+  return [
+    {sea: 1, b: `<div class="two"><div class="stackv big"><h1>One country, three kinds of malaria</h1>${fact([['Karo', '2.0 million people, mostly farming. Malaria is everywhere, and most deaths happen here.'], ['Bisana', '3.0 million people and a growing city. A moderate burden, and most of the voters.'], ['Selu', '0.8 million people on a busy border. Few cases, and some arrive with travellers.']])}</div><div>${map(r)}<p class="small soft" style="margin-bottom:12px">Reported cases last year</p>${cal(-1)}</div></div>`},
+    money,
+    {b: `<div class="stackv big"><h2>${dd} people were recorded as dying of malaria last year</h2>${caseCharts()}</div>`},
+    {sea: 1, b: `<div class="two top"><div class="stackv big"><h1>What your predecessors promised</h1><p class="lead">The National Malaria Strategic Plan (NMSP) runs for four more years. Donors, reviewers and the minister will all hold you to it.</p></div>${fact([['Halve recorded malaria deaths', `From ${dd} to ${n0(total(r, 'repDeaths') / 2)} a year.`], ['End local transmission in Selu', 'No one catches malaria there.'], ['Reach everyone at risk', 'With prevention, testing and treatment.']])}</div>`},
+    {sea: 1, b: `<div class="two top"><div class="stackv big"><h1>What to expect this year</h1>${press('Minister promises “every shilling will count” on malaria', 'The health budget is frozen for a third year.')}</div>${fact([['The same budget as last year', `${usd(G.GRANT)} from the donor and ${usd(G.FLEX)} flexible.`], ['Nets are wearing out', 'Without new ones, fewer people are protected each year.'], ['Something will go wrong', 'It could be weather, supplies or politics. Only your contingency can pay for it.'], ['What nobody has told you', 'How wet will the season be? Can you trust these numbers? What does the donor really expect? Someone on your team may know.']])}</div>`}];
+}
+function scContext() {
+  const s = slides(), i = Math.min(S.slide, s.length - 1), end = i === s.length - 1;
+  return `<div class="${s[i].sea ? 'sea ' : ''}slide"><div class="wrap pad">${s[i].b}</div></div><div class="nav"><div class="wrap row"><button id="prev" ${i ? '' : 'disabled'}>Back</button><span class="dots" role="img" aria-label="Slide ${i + 1} of ${s.length}">${s.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span><button class="go" id="fwd">${end ? 'Hand out the roles' : 'Next'}</button></div></div>`;
+}
+const joinURL = () => /^https?:$/.test(location.protocol) && self === top ? location.href.split('#')[0] + '#brief-' + codeOf() : '';
+function qr(u) { const q = qrcode(0, 'M'); q.addData(u); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1Z`; return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR code that opens the private briefs"><path d="${d}" fill="#000"/></svg>`; }
+const soloBriefs = open => S.solo ? `<details ${open ? 'open' : ''}><summary>All four private briefs (testing alone)</summary><div class="solo">${Object.keys(ROLES).map(k => { const b = briefFor(k, G.facts(S.game)); return `<div class="stackv"><h3>${ROLES[k].name}</h3><p><b>Wants:</b> ${b.want}</p><ul>${b.know.map(q => `<li>${q}</li>`).join('')}</ul></div>`; }).join('')}</div></details>` : '';
+function scRoles() {
+  const u = joinURL(), all = S.ready.length === 4, y1 = S.game.year === 1;
+  return `<div class="sea"><div class="wrap pad stackv big"><div class="two top"><div class="stackv big"><h1>${y1 ? 'Now find out who you are' : 'Read your new brief'}</h1><p class="lead">${y1 ? 'Pick a role each. Then read your brief in silence and work out what you want before anyone speaks.' : 'Things have changed since last year. Read in silence before anyone speaks.'} There is no clock on this part.</p></div>
+  <div class="join">${u ? `<div class="qr">${qr(u)}</div>` : ''}<div><p>${u ? 'Scan with your phone, or enter' : 'Open this game on your phone, choose “My private brief” and enter'}</p><span class="code">${codeOf()}</span></div></div></div>
+  <div><p style="margin-bottom:12px"><b>Tap your role when you’ve read your brief</b></p><div class="roles">${Object.keys(ROLES).map(k => `<button class="rdy" id="rdy-${k}" data-rdy="${k}" aria-pressed="${S.ready.includes(k)}">${face(k)}${ROLES[k].name}<br>${S.ready.includes(k) ? 'Ready' : 'Reading'}</button>`).join('')}</div></div>
+  ${y1 ? '<p class="lead"><b>Then go round the table once.</b> Say your role and the one thing you most want from this year’s plan. Decide for yourself how much to reveal.</p>' : ''}
+  <div class="row"><button class="go" id="next">${S.game.year > 2 ? (all ? 'Meet the modellers' : 'Meet the modellers anyway') : all ? 'See the planning board' : 'Go to the planning board anyway'}</button></div>${soloBriefs(true)}</div></div>`;
+}
+const lookBack = () => `<details><summary>Look back at the briefing</summary><h3>Last year’s money</h3>${moneyChart()}<h3>Last year’s malaria</h3>${caseCharts()}</details>`;
+function scPlan() {
+  const g = S.game, m = G.money(g, S.plan), prev = g.plan, bad = m.left < -1e-9;
+  return `<div class="wrap" style="padding-top:28px"><div class="row" style="justify-content:space-between"><h2>Agree the year ${g.year} plan</h2></div>${S.clock ? '' : `<div class="want stackv" style="margin-top:16px"><p><b>Look around first. The clock hasn’t started.</b> The two bars show what you can spend. Each card is something you can buy: what you get now, and what the next step up would add. The board now shows last year’s choices. ${g.year > 2 ? 'The modellers’ answers, the briefing' : 'The briefing'} and the strategic plan are at the bottom, if you need to check something.</p><p><b>When the clock reaches zero, the plan goes in as it stands.</b> If you’re overspent, the Treasury decides what to cut.</p><button id="clockgo" style="background:#0b4f5c;color:#fff;border-color:#0b4f5c">Everyone’s ready: start the clock</button></div>`}</div>
+  <div class="budget"><div class="wrap pots"><div><p><b>Donor grant</b><span>${usd(m.donorPaid)} of ${usd(g.grant)}</span></p><div class="meter"><i style="width:${m.donorPaid / g.grant * 100}%"></i></div><p class="small soft">Nets, tests and medicines only${m.over ? `. ${usd(m.over)} over, taken from your flexible money` : m.donorPaid < g.grant ? `. <b>${usd(g.grant - m.donorPaid)} unspent</b>, and it can’t move to flexible money` : ''}</p></div>
+  <div><p><b>Flexible money</b><span class="${bad ? 'over' : ''}">${bad ? `${usd(-m.left)} overspent` : `${usd(m.flex)} of ${usd(G.FLEX)}`}</span></p><div class="meter"><i class="${bad ? 'o' : ''}" style="width:${Math.min(100, m.flex / G.FLEX * 100)}%"></i></div><p class="small soft">${bad ? 'Cut something before you submit' : `<b>${usd(m.left)}</b> left as your contingency`}<span class="dlv">. Includes ${usd(m.delivery)} to deliver nets, tests and medicines</span></p></div><div class="clk"><span class="small">Time left</span><span id="clock" class="num" role="timer" aria-label="Time left to negotiate">${S.clock ? '' : '5:00'}</span></div></div></div>
+  <div class="wrap ${S.clock ? '' : 'lock'}"><div class="board">${[['karo', 'Karo', ['netsK', 'treatK', 'irsK']], ['bisana', 'Bisana', ['netsB', 'treatB', 'irsB']], ['selu', 'Selu', ['seluP', 'survN', 'commN']]].map(([c, h, ids]) => `<section class="${c === 'selu' ? 'rest' : ''}" style="--c:var(--${c})"><h3 class="col">${h}</h3>${ids.map(id => {
+    const n = G.levelOf(S.plan, id), p = G.levelOf(prev, id), c = G.itemCost(id, n, g.year), up = n < 3 && G.itemCost(id, n + 1, g.year), more = up && {donor: G.r2(up.donor - c.donor), delivery: G.r2(up.delivery - c.delivery), flex: G.r2(up.flex - c.flex)};
+    return `${id === 'survN' ? '<div class="nat" style="--c:var(--all)"><h3 class="col">Nationwide: all three districts</h3>' : ''}<div class="card ${n !== p ? 'ch' : ''}"><div class="hd"><div><h3>${G.ITEMS[id].name}</h3><p class="small soft">${WHAT[kind(id)][0]}</p></div><div class="step"><button id="${id}-dn" data-it="${id}" data-s="-1" aria-label="Less: ${itemName(id)}" ${n ? '' : 'disabled'}>−</button><div><b>${lvName(id, n)}</b><span class="pips">${[1, 2, 3].map(k => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</span></div><button id="${id}-up" data-it="${id}" data-s="1" aria-label="More: ${itemName(id)}" ${n < 3 ? '' : 'disabled'}>+</button></div></div>
+    <p aria-live="polite"><b>${buys(id, n)}</b><br><span class="small">${priced(c)}</span></p><p class="small soft nx">${n < 3 ? `<b>Next step up:</b> ${buys(id, n + 1).replace(/^./, x => x.toLowerCase())}<br>Costs ${priced(more)} more` : 'This is the most you can do'}${n !== p ? `<br>Last year: ${lvName(id, p).toLowerCase()}` : ''}</p></div>${id === 'commN' ? '</div>' : ''}`; }).join('')}</section>`).join('')}</div>
+  <p class="small soft" style="margin-top:14px">Donor goods need another 25% of flexible money for delivery. Another ${usd(G.FIXED)} is committed to salaries, offices and existing contracts. Contingency pays for surprises this year. The Treasury takes back anything left at year end.</p></div>
+  <div class="wrap pad stackv">${objection()}${S.advice.length ? `<details open><summary>What the modellers said</summary>${adviceList(S.advice)}${ASSUME}</details>` : ''}${soloBriefs()}<details><summary>What each option does</summary>${['netsK', 'treatK', 'irsK', 'seluP', 'survN', 'commN'].map(id => `<p><b>${G.ITEMS[id].name}.</b> ${WHAT[kind(id)][1]}</p>`).join('')}</details>${lookBack()}${nmsp()}<div class="row"><button class="go" id="next" ${bad || !S.clock ? 'disabled' : ''}>Submit the plan</button><button id="undo" ${S.clock ? '' : 'disabled'}>Reset to last year’s plan</button></div></div>`;
+}
+const objOn = o => `year ${o.year}${o.on ? `, ${o.on}` : ''}`;
+function objection() {
+  const left = Object.keys(ROLES).filter(r => !S.objs.some(o => o.role === r)), role = left.includes(S.draft.role) ? S.draft.role : left[0];
+  return `<details id="objd" ${S.objOpen ? 'open' : ''}><summary>Record a formal objection</summary><p>Each player has one for the whole game. It doesn’t stop the decision, but it goes in the minutes and comes back at the end.</p>${S.objs.map(o => `<p><b>${ROLES[o.role].name}, ${objOn(o)}:</b> ${esc(o.text)}</p>`).join('')}${left.length ? `<div class="row"><select id="orole" aria-label="Who objects">${left.map(r => `<option value="${r}" ${r === role ? 'selected' : ''}>${ROLES[r].name}</option>`).join('')}</select><input id="otext" maxlength="200" style="flex:1 1 260px" aria-label="Reason for objecting" placeholder="I object because…" value="${esc(S.draft.text)}"><button id="oadd">Add to minutes</button></div>` : '<p>Everyone has used theirs.</p>'}</details>`;
+}
+function scEvent() {
+  const e = G.event(S.game, S.plan), left = G.money(S.game, S.plan).left;
+  return `<div class="sea" style="min-height:calc(100vh - 70px)"><div class="wrap pad two top"><div class="stackv big">${lockNote()}<p class="soft">${e.when}</p><h1>${e.title}</h1><p class="lead">${e.text}</p><p><span class="num">${usd(left)}</span><br>in your contingency</p>${G.money(S.game, S.plan).donorPaid < S.game.grant ? '<p>Your unspent donor grant can’t help. The donor takes months to approve a change.</p>' : ''}${cal([5, 3, 6, 3][S.game.year - 1])}</div>
+  <div class="opts">${e.options.map(o => `<button class="opt" id="opt-${o.id}" data-opt="${o.id}" aria-pressed="${S.pick === o.id}" ${o.blocked ? 'disabled' : ''}><b>${o.name}</b><b>${o.cost ? usd(o.cost) : 'No cost'}</b><span>${o.note}</span>${o.blocked ? `<span class="no">${o.blocked}</span>` : ''}</button>`).join('')}<p>${S.pick ? 'Before you confirm, does anyone want to object?' : 'Choose a response. You can change your mind until you confirm.'}</p>${objection()}<div class="row"><button class="go" id="confirm" ${S.pick ? '' : 'disabled'}>Confirm this response</button></div></div></div></div>`;
+}
+function voice(y) {
+  const before = S.game.years[y.year - 2]?.plan || G.START, noNets = !y.plan.nets.karo && !y.plan.nets.bisana, where = y.plan.nets.karo ? 'Karo' : 'Bisana';
+  if (y.plan.irs.karo < before.irs.karo && y.choice !== 'wait' && y.year < 3) return ['I led a spray team for six seasons. This year people kept asking me when we were coming. I didn’t know what to tell them.', 'A former spray team leader, Karo'];
+  return [{
+    none: ['We ran out of tests on the ninth of January. I treated the ones who looked worst and asked the others to come back. Not everyone did.', 'A nurse in charge of a clinic, eastern Karo'],
+    half: ['The supplies reached the hospital in town. We are four hours past it when the road is dry, and the road was not dry.', 'A community health worker, Karo'],
+    raid: ['A truck came and took half our medicines to Karo. I understood why. Then February came, and I had to explain it to my own patients.', 'A pharmacist, Bisana'],
+    full: ['We had tests all the way through. I’ve worked here eleven years and I can’t often say that.', 'A nurse in charge of a clinic, eastern Karo']
+  }, {
+    air: noNets ? ['Our village got new nets. The next one along didn’t, and they know it.', 'A village head, Karo'] : ['The nets came just as the rain did. My youngest calls it her tent.', `A parent of three, ${where}`],
+    spray: noNets ? ['They sprayed our house, but not my mother’s. She lives past the bridge.', 'A shopkeeper, Karo'] : ['On the radio they said others were being sprayed because the nets were late. Ours were late too.', 'A teacher, Selu'],
+    wait: noNets ? ['We tied knots in the old net where the holes were. By February there was more knot than net.', 'A grandparent, Karo'] : ['First they told us October, then December. When the nets came in March, I had already buried my nephew.', `A farmer, ${where}`]
+  }, {
+    full: ['I wasn’t ill. They tested me anyway, and there it was. I’d been carrying it since the harvest across the border.', 'A seasonal worker, Selu'],
+    part: ['They tested the houses on our road because my son was ill. Nobody went to the camp by the river, where he works.', 'A parent, Selu'],
+    move: ['They sent me to Selu for ten weeks. My own patients in Karo queued for a colleague who was already seeing ninety people a day.', 'A community health worker, Karo'],
+    none: ['We were told Selu was nearly free of malaria. My daughter had never seen it before. She didn’t know what the fever was.', 'A shopkeeper, Selu']
+  }, {
+    pay: ['They came with cameras. They also sprayed the house, so I’m not complaining.', 'A resident, Bisana'],
+    move: ['The team packed up halfway through our village. They said there was an election on. We vote too.', 'A farmer, Karo'],
+    promise: ['They said spraying would start after the vote. It’s been raining for two months now.', 'A market trader, Bisana'],
+    refuse: ['Someone from the ministry came and explained why it wasn’t us this year. I didn’t like it, but nobody had ever explained before.', 'A ward councillor, Bisana']
+  }][y.year - 1][y.choice];
+}
+const MON = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+const cal = now => `<div class="cal" role="img" aria-label="Your year: plan in July, spraying and nets from September to November, rains from November to March, malaria peak in February${now >= 0 ? '. It is now ' + MON[now] : ''}"><i style="grid-area:1/1/2/3;background:#fff;color:#14272c">Plan</i><i style="grid-area:1/3/2/6;background:#f3b431;color:#1d2100">Spray, give out nets</i><i style="grid-area:1/7/2/10;background:#a51f14">Malaria peak</i>${MON.map((m, i) => `<span style="grid-area:2/${i + 1}" class="${i === now ? 'now' : ''}">${m}</span>`).join('')}<i style="grid-area:3/5/4/10;background:#7cc9d4;color:#14272c">Rains</i></div>`;
+function lines(d, y) {
+  const a = y.res[d].monthly, b = y.before ? y.before[d].monthly : null, M = Math.max(...a, ...(b || [])) * 1.28, X = i => 6 + i * 26.2, Y = v => 118 - v / M * 104, P = q => q.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
+  const pk = a.indexOf(Math.max(...a));
+  return `<svg viewBox="0 0 300 146" role="img" aria-label="Reported cases by month in ${G.NAME[d]}, peaking at ${n0(a[pk])}"><path d="M6 118H296" stroke="var(--line)"/>${b ? `<path d="${P(b)}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 4"/>` : ''}<path d="${P(a)}L${X(11)} 118L6 118Z" fill="var(--${d})" opacity=".3"/><path d="${P(a)}" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="${X(pk)}" cy="${Y(a[pk])}" r="4.5" fill="var(--ink)"/><text x="${X(pk)}" y="${Y(a[pk]) - 11}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${n0(a[pk])}</text><g font-size="13" fill="var(--soft)"><text x="4" y="138">Jul</text><text x="${X(6)}" y="138" text-anchor="middle">Jan</text><text x="296" y="138" text-anchor="end">Jun</text></g></svg>`;
+}
+// Year-end review: hindsight only. It never shows the true numbers, only what pushed the recorded ones up or down.
+function why(k) {
+  const e = G.explain(S.game.years, k), r5 = v => Math.round(v / 5) * 5, M = Math.max(50, ...e.steps.map(s => Math.abs(s[1]))), sg = v => r5(v) ? (v > 0 ? '+' : '−') + n0(Math.abs(r5(v))) : '0', p = v => Math.round(Math.abs(v) * 100);
+  const gap = Math.round(e.rep * 100) - Math.round(e.real * 100), dir = (v, a, b) => p(v) ? `${v > 0 ? a : b} by about ${p(v)}%` : 'barely changed';
+  const item = i => { const d = r5(i.deaths), k = kind(i.id), s = p(i.selu);
+    return `<li><b>${itemName(i.id)}, ${lvName(i.id, i.from).toLowerCase()} to ${lvName(i.id, i.to).toLowerCase()}:</b> ${k === 'survN' ? `no direct effect on deaths. It made reported cases about ${p(i.rep)}% ${i.rep > 0 ? 'higher' : 'lower'} than they would have been.` : k === 'seluP' ? (s ? `about ${s}% ${i.selu > 0 ? 'more' : 'fewer'} real cases in Selu.` : 'almost no change in Selu this year.') : d ? `about ${n0(Math.abs(d))} ${d > 0 ? 'more' : 'fewer'} deaths.` : 'almost no effect on deaths this year.'}</li>`; };
+  return `<h2>What drove the change in deaths</h2><div class="two top"><div class="stackv"><p>Recorded deaths went ${e.total > 0 ? 'up' : 'down'} by ${n0(Math.abs(e.total))}. The review team has worked out roughly why.</p><div class="why">${e.steps.map(([n, v]) => `<span>${n}</span><div class="z"><i style="${v > 0 ? 'left' : 'right'}:50%;width:${Math.abs(v) / M * 49}%;background:${v > 0 ? 'var(--bad)' : 'var(--all)'}"></i></div><b>${sg(v)}</b>`).join('')}</div><p class="small soft">Right of the line means more deaths, left means fewer. Rounded to the nearest 5.</p></div>
+  <div class="stackv"><h3>What each of your changes did</h3>${e.items.length ? `<ul class="disc" style="font-size:16px">${e.items.map(item).join('')}</ul><p class="small soft">Each is compared with leaving that one card as it was. They don’t add up exactly, because choices overlap: a sprayed house gains less from a net.</p>` : '<p>You kept last year’s plan, so nothing changed here.</p>'}<h3>Can you trust the case numbers?</h3><p>Reported cases ${dir(e.rep, 'rose', 'fell')}. Real malaria ${dir(e.real, 'rose', 'fell')}. ${Math.abs(gap) < 2 ? 'This year the reports followed the real trend.' : gap > 0 ? 'The difference is cases that clinics used to miss.' : 'The difference is cases that nobody found.'}</p></div></div>`;
+}
+function scResults() {
+  const y = S.game.years.at(-1), dn = total(y.res, 'repDeaths'), dp = total(y.before, 'repDeaths'), v = voice(y), m = y.money;
+  return `<div class="sea"><div class="wrap pad two"><div class="stackv big"><h1>${n0(dn)} people are recorded as having died of malaria this year</h1><p class="lead">Last year it was ${n0(dp)}. The strategic plan says ${n0(total(G.baseline().last, 'repDeaths') / 2)} by the end of year 4.</p>${headline(y)}${bisana(y)}</div><div class="stackv"><blockquote>“${v[0]}”</blockquote><p class="soft">${v[1]}</p></div></div></div>
+  <div class="wrap pad stackv big"><h2>What was reported</h2><div class="three">${G.D.map(d => { const r = y.res[d], b = y.before[d], c = pct(r.repCases, b.repCases); return `<div class="dist stackv" style="--c:var(--${d})"><h3>${G.NAME[d]}</h3><p><span class="num">${n0(r.repCases)}</span> cases<br><span class="soft">${c ? `${Math.abs(c)}% ${c > 0 ? 'more' : 'fewer'} than` : 'About the same as'} last year. ${n0(r.repDeaths)} recorded deaths, was ${n0(b.repDeaths)}.</span></p>${lines(d, y)}</div>`; }).join('')}</div>
+  <p class="small soft">Reported cases each month. Solid line this year, dashed line last year. Each district has its own scale.</p>
+  ${why(S.game.years.length - 1)}
+  <div class="two top"><div class="stackv"><h3>The money</h3><p>Donor grant spent: ${usd(m.donorPaid)} of ${usd(m.grant)}.${m.claw ? ` <b class="over">The donor will take ${usd(m.claw)} off next year’s grant for underspending.</b>` : ''}</p><p>${y.eventTitle}: “${y.choiceName}”${m.event ? `, ${usd(m.event)}` : ', no cost'}.</p><p>Returned to the Treasury: ${usd(m.returned)}.</p></div><div class="stackv"><h3>Take a minute</h3><p>Who gained from this year’s plan, and who paid for it? Is that what you expected?</p><div class="row"><button class="go" id="next">${S.game.year <= G.YEARS ? `Go to year ${S.game.year}` : 'See how it all turned out'}</button>${S.game.year === 3 || S.game.year === 4 ? '<button id="stop">Out of time? End the game here</button>' : ''}</div></div></div></div>`;
+}
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function roleEnd(ys) {
+  const last = ys.at(-1), n = ys.length, b0 = G.baseline().last, cuts = [...new Set(ys.flatMap(y => G.below(y.plan).map((c, i) => c ? G.NAME[G.D[i]] : '').filter(Boolean)))];
+  return [['manager', 'Wanted Selu to reach zero local cases, because the minister had already promised it.', `Selu reported ${n0(last.res.selu.repCases)} cases in year ${n}, against ${n0(b0.selu.repCases)} before you started.`],
+    ['finance', 'Wanted at least 90% of the donor grant spent each year.', ys.map(y => `Year ${y.year}: ${Math.round(y.money.donorPaid / y.money.grant * 100)}%`).join('. ') + '.'],
+    ['surv', 'Wanted at least 80% of cases reported in every district.', `By year ${n}: ${G.D.map(d => `${G.NAME[d]} ${Math.round(last.res[d].rho * 100)}%`).join(', ')}.`],
+    ['liaison', 'Wanted no district to get less prevention or treatment than it inherited.', cuts.length ? `Cut in at least one year: ${cuts.join(', ')}.` : 'No district fell below what it inherited.']];
+}
+function promises(ys) {
+  const b0 = G.baseline().last, last = ys.at(-1), n = ys.length, was = total(b0, 'repDeaths'), now = total(last.res, 'repDeaths'), goal = was / 2, less = total(last.res, 'repCases') / total(last.res, 'cases') < total(b0, 'repCases') / total(b0, 'cases') - .02, low = G.D.filter((d, i) => G.below(last.plan)[i]).map(d => G.NAME[d]);
+  return [['Halve recorded malaria deaths', now <= goal ? 'Kept' : 'Not kept', `${n0(now)} in year ${n}, against ${n0(was)} at the start. The target was ${n0(goal)} by year 4.${now <= goal && less ? ' But you also count fewer cases than when you began, so some deaths may simply not be recorded.' : ''}`],
+    ['End local transmission in Selu', 'Not kept', `Selu still reported ${n0(last.res.selu.repCases)} cases. It was never possible: in thousands of test games, no plan came close to zero, because people keep arriving with the parasite.`],
+    ['Reach everyone at risk', low.length ? 'Not kept' : 'Partly kept', low.length ? `${list(low)} ended with less prevention or treatment than you inherited.` : 'No district ended with less than you inherited, but many people still go without.']];
+}
+function verdicts(ys) {
+  const b0 = G.baseline().last, last = ys.at(-1), out = [], proof = S.advice.some(a => a.q === 'money' || a.q === 'spray'), selu = last.res.selu.repCases > b0.selu.repCases * 1.02, under = ys.filter(y => y.money.donorPaid / y.money.grant < .9).length;
+  const fall = Math.round((1 - total(last.res, 'repDeaths') / total(b0, 'repDeaths')) * 100), r = q => total(q, 'repCases') / total(q, 'cases'), cutY = d => ys.filter(y => G.below(y.plan)[G.D.indexOf(d)]).length, hurt = G.D.filter(cutY).sort((a, b) => cutY(b) - cutY(a));
+  const vote = ys[3] && {pay: 'You got the teams onto the streets before the vote. I won’t forget it.', move: 'You got the teams onto the streets before the vote. Karo’s MPs are less pleased, but that’s my problem.', promise: 'You had me announce something we both knew would come too late. So did the voters.', refuse: proof ? 'I didn’t like being told no. But you had the modelling in front of you, and I could defend that on the radio.' : 'You told me no, and gave me nothing to say in its place.'}[ys[3].choice];
+  out.push(['The minister', `${vote || 'I expected to see more before the election.'} ${selu ? 'The Selu announcement has been cancelled.' : 'Selu is not something I can announce.'}`]);
+  out.push(['The donor', `${under ? `You left our money unspent in ${under === 1 ? 'one year' : NUM[under] + ' years'}, so we gave you less.` : 'You spent what we gave you, every year. That makes a renewal easier to argue for.'} ${fall > 5 ? `Recorded deaths are down ${fall}%, and our board will like that.` : fall < -5 ? `Recorded deaths are up ${-fall}%, and our board will ask why.` : 'Recorded deaths have barely moved, and our board will ask why.'}`]);
+  out.push(['The district health officers', hurt.length ? `${G.NAME[hurt[0]]} had less than it started with in ${cutY(hurt[0]) === 1 ? 'one year' : NUM[cutY(hurt[0])] + ' years'}. People there kept asking us what they had done wrong.` : 'Nobody lost what they had. That doesn’t make headlines, but people noticed.']);
+  out.push(['The strategic plan reviewer', `${fall >= 50 ? 'You met the deaths target, which few countries do.' : fall > 5 ? 'Deaths fell, though not by half.' : 'The deaths target was missed by a long way.'} ${r(last.res) > r(b0) + .03 ? 'You also know more about your epidemic than when you started, and the next team will thank you.' : r(last.res) < r(b0) - .03 ? 'You are counting fewer cases than when you started, so I can’t be sure how much to believe.' : 'Your data are no better than when you started, so much of this is guesswork.'}`]);
+  return out;
+}
+const NUM = ['', 'one', 'two', 'three', 'four'], list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a[0] || '';
+const deaths = ys => ys.reduce((a, y) => a + total(y.res, 'deaths'), 0);
+function compare() { const ys = S.game.years, you = deaths(ys), ref = deaths(G.rollover(ys.length).years); return {you, ref, diff: ref - you}; }
+function trend(d) {
+  const all = [G.baseline().last, ...S.game.years.map(y => y.res)].map(r => r[d]), M = Math.max(...all.map(r => r.cases)) * 1.2, n = all.length - 1, X = i => 14 + i * (272 / n), Y = v => 122 - v / M * 106, P = k => all.map((r, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(r[k]).toFixed(1)).join(''), e = all[n];
+  return `<svg viewBox="0 0 300 150" role="img" aria-label="${G.NAME[d]}: real cases went from ${n0(all[0].cases)} to ${n0(e.cases)}, reported cases from ${n0(all[0].repCases)} to ${n0(e.repCases)}"><path d="M14 122H286" stroke="var(--line)"/><path d="${P('cases')}L${X(n)} ${Y(e.repCases)}${all.map((r, i) => `L${X(n - i).toFixed(1)} ${Y(all[n - i].repCases).toFixed(1)}`).join('')}Z" fill="var(--${d})" opacity=".35"/><path d="${P('cases')}" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="${P('repCases')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><g font-size="13" fill="var(--soft)" text-anchor="middle">${all.map((_, i) => `<text x="${X(i)}" y="142" ${i ? i === n ? 'text-anchor="end"' : '' : 'text-anchor="start"'}>${i ? 'Year ' + i : 'Before'}</text>`).join('')}</g></svg>`;
+}
+function turningPoints(ys) {
+  const seen = new Set(), all = G.turning(ys).filter(t => Math.abs(t.saved) >= 15 && (!t.event || !seen.has(t.year) && seen.add(t.year)));
+  const say = t => `<li><b>Year ${t.year}: ${t.event ? `“${t.did}”` : `${itemName(t.id)}, ${lvName(t.id, t.from).toLowerCase()} to ${lvName(t.id, t.to).toLowerCase()}`}.</b> About ${n0(Math.abs(Math.round(t.saved / 5) * 5))} ${t.saved > 0 ? 'fewer' : 'more'} deaths by the end${t.event ? `, compared with “${t.instead}”` : ''}.</li>`;
+  const good = all.filter(t => t.saved > 0).slice(0, 3), bad = all.filter(t => t.saved < 0).slice(0, 3);
+  return `<div class="two top"><div class="stackv"><h3>What saved the most lives</h3>${good.length ? `<ul class="disc">${good.map(say).join('')}</ul>` : '<p>None of your changes clearly saved lives compared with leaving things alone.</p>'}</div><div class="stackv"><h3>What cost the most lives</h3>${bad.length ? `<ul class="disc">${bad.map(say).join('')}</ul>` : '<p>None of your changes clearly cost lives.</p>'}</div></div><p class="small soft">Each line replays your whole game with that one decision undone. Event choices are compared with the best other option you could afford.</p>`;
+}
+function swap(ys) {
+  const n = ys.length, plan = G.setLevel(G.setLevel(G.START, 'netsB', 1), 'treatK', 2), a = G.rollover(n).years, b = G.carry(plan, n).years, by = d => Math.round(a.reduce((t, y, i) => t + y.res[d].deaths - b[i].res[d].deaths, 0)), did = ys.find(y => G.levelOf(y.plan, 'netsB') < 2 && G.levelOf(y.plan, 'treatK') > 1);
+  return `<div class="two top"><div class="stackv"><p class="lead">${did ? `You did something like this in year ${did.year}. Did it feel right at the time?` : 'Did anyone suggest this? If so, what stopped you?'}</p><p>In year 1, move $0.9m of donor money from <b>Bisana’s nets</b> to <b>testing and treatment in Karo</b>. Change nothing else. It fits the budget, and the donor doesn’t mind.</p></div><div class="stackv"><div class="three"><p><span class="num">${n0(by('karo'))}</span><br>fewer deaths in Karo</p><p><span class="num">${n0(-by('bisana'))}</span><br>more deaths in Bisana</p><p><span class="num">${n0(by('karo') + by('bisana'))}</span><br>lives saved overall</p></div><p>Compared with last year’s plan, over ${n === 2 ? 'two' : n === 3 ? 'three' : 'four'} years. <b>Would you have signed it?</b> Would you have said so in Bisana?</p></div></div>`;
+}
+function modelReview(ys) {
+  if (!S.advice.length) return '';
+  let s = G.newGame(); ys.slice(0, 2).forEach(y => s = G.play(s, y.plan, y.choice)); const m = G.ask(s, 'money').rows, com = m.find(r => r.id === 'commN'), one = a => a.q === 'spray' ? `They said ${span(a.range.map(Math.abs).sort((x, y) => x - y))} ${a.est > 0 ? 'more' : 'fewer'} deaths. In this world it was about ${sig(Math.abs(a.truth))}.` : a.q === 'selu' ? `They said ${span(a.keep.range)} cases in year 4 if nothing changed. In this world it was about ${sig(a.keep.truth)}, before the outbreak they couldn’t foresee.` : a.q === 'missing' ? a.rows.map(r => `${G.NAME[r.d]}: they said ${span(r.range)}, and it was ${sig(r.truth)}.`).join(' ') : (() => { const t = a.rows.slice().sort((x, y) => y.truth - x.truth), top = a.rows[0]; return `Their top choice was ${itemName(top.id).replace(/^./, x => x.toLowerCase())}, at about ${sig(top.est)} deaths prevented for each $1m. It was really about ${sig(Math.max(0, top.truth))}. ${t[0].id === top.id ? 'They picked the right card.' : `The best was ${itemName(t[0].id).replace(/^./, x => x.toLowerCase())}, at about ${sig(t[0].truth)}.`}`; })();
+  return `<h2>How good were the modellers?</h2><div class="two top"><div class="stackv">${S.advice.map(a => `<p><b>${QS[a.q]({plan: a.on === false ? G.setLevel(G.START, 'irsK', 0) : G.START})[0]}</b><br>${one(a)}</p>`).join('')}</div><div class="stackv"><p><b>One assumption was wrong.</b> They took it that every net is slept under and every home accepts spraying. The district liaison knew from the start that this isn’t true in Karo.</p><p>So they overrated nets and spraying.${com && com.truth > 30 ? ` They also left out community engagement, which at the start of year 3 would have prevented about ${sig(com.truth)} deaths for each extra $1m a year.` : ''}</p><p>Did anyone say so?</p></div></div>`;
+}
+function scDebrief() {
+  const ys = S.game.years, n = ys.length, c = compare(), lastR = ys.at(-1).res, NY = ['', 'one year', 'two years', 'three years', 'four years'][n], tm = k => S.times[k] || 0;
+  const H = Math.abs(c.diff) < 20 ? 'Your choices led to about as many deaths as last year’s plan would have' : c.diff > 0 ? `About ${n0(c.diff)} people are alive because you changed the plan` : `About ${n0(-c.diff)} more people died than under the plan you inherited`;
+  return `<div class="sea"><div class="wrap pad two"><div class="stackv big"><h1>${H}</h1><p class="lead">In this model, ${n0(c.you)} people died of malaria over your ${NY}. If you had carried on with the inherited plan, cutting it only when money ran out and spending contingency on each event where you could, it would have been ${n0(c.ref)}. You could never have seen either number.</p><p>Solid circles are year ${n} reported cases. Dashed rings are what really happened.</p></div>${map(lastR, true)}</div></div>
+  <div class="wrap pad stackv big"><h2>Did you keep the promises in the strategic plan?</h2><div class="three">${promises(ys).map(([h, r, p]) => `<div class="stackv dist" style="--c:${r === 'Kept' ? 'var(--all)' : r === 'Not kept' ? 'var(--bad)' : 'var(--sun)'}"><h3>${h}</h3><p class="num">${r}</p><p>${p}</p></div>`).join('')}</div>
+  <h2>What they say about you</h2><div class="vs">${verdicts(ys).map(([w, q]) => `<div class="stackv"><p>“${q}”</p><p><b>${w}</b></p></div>`).join('')}</div>
+  <h2>The decisions that mattered most</h2>${turningPoints(ys)}
+  <h2>A move worth arguing about</h2>${swap(ys)}
+  <h2>What you saw, and what was there</h2><div class="three">${G.D.map(d => `<div class="dist stackv" style="--c:var(--${d})"><h3>${G.NAME[d]}</h3>${trend(d)}<p>Year ${n}: <b>${n0(lastR[d].cases)}</b> real cases, ${n0(lastR[d].repCases)} reported</p></div>`).join('')}</div><p class="small soft">Solid line: real cases. Dashed line: reported cases. The shaded gap is what nobody counted. Each district has its own scale.</p>
+  ${modelReview(ys)}
+  <h2>What each of you was trying to do</h2><div class="roles">${roleEnd(ys).map(([r, a, b]) => `<div class="stackv"><div style="border-radius:12px;overflow:hidden">${face(r)}</div><h3>${ROLES[r].name}</h3><p>${a}</p><p><b>${b}</b></p>${S.objs.filter(o => o.role === r).map(o => `<p>Objected (${objOn(o)}): “${esc(o.text)}”</p>`).join('')}</div>`).join('')}</div>
+  <h2>Talk about it</h2><ol class="disc"><li>What did you give up, and which district bore the cost?</li><li>When did the best choice for malaria differ from the best choice for someone in the room?</li><li>Did anyone hold back something the team needed? Why?</li>${n > 2 ? '<li>Did the modellers change a decision, or help you defend one you had already made?</li>' : '<li>If you could ask a modelling team one question before year 3, what would it be?</li>'}<li>If you were modelling for this team, what would you do differently?</li></ol>
+  <div><details><summary>What this model assumes</summary><p>Three separate districts, each with susceptible, exposed, clinical, asymptomatic, treated and immune people, imported infections and a February peak. Nets and spraying multiply together to reduce transmission. Clinics that run short of tests find and report fewer cases. Cutting services in Bisana lowers trust there.</p><p>There is no age structure, no travel between districts, no resistance and no chance: the same choices always give the same result. Costs and effect sizes are placeholders chosen to behave plausibly. They are not evidence about any real country.</p><p>Which of these would change your decisions if it were wrong?</p></details>
+  <details><summary>For the facilitator: how long each step took</summary><div class="scroll"><table><tr><th>Step</th>${ys.map(y => `<th class="n">Year ${y.year}</th>`).join('')}</tr>${PH.map(p => `<tr><td>${PN[p]}</td>${ys.map((y, i) => `<td class="n">${AIM[p][i] ? `${mmss(tm(y.year + '-' + p))} of ${AIM[p][i]}:00` : ''}</td>`).join('')}</tr>`).join('')}<tr><th>Total</th>${ys.map(y => `<th class="n">${mmss(PH.reduce((a, p) => a + tm(y.year + '-' + p), 0))}</th>`).join('')}</tr></table></div></details></div>
+  <div class="row"><button class="go" id="copy">Copy our results</button><button id="again">Play again</button></div></div>`;
+}
+function summary() {
+  const c = compare(), ys = S.game.years; return `The Malaria Budget: our results after year ${ys.length}\nDeaths: ${n0(c.you)} (inherited plan: ${n0(c.ref)})\n` + promises(ys).map(p => `${p[0]}: ${p[1]}`).join('\n') + '\n' + ys.map(y => `\nYear ${y.year}\n` + G.I.map(id => `${itemName(id)}: ${lvName(id, G.levelOf(y.plan, id))}`).join('\n') + `\n${y.eventTitle}: ${y.choiceName}\nReported / real cases: ${G.D.map(d => `${G.NAME[d]} ${n0(y.res[d].repCases)} / ${n0(y.res[d].cases)}`).join(', ')}`).join('\n') + (S.advice.length ? '\n\nAsked the modellers\n' + S.advice.map(a => `Year ${a.year}: ${QS[a.q](S.game)[0]}`).join('\n') : '') + '\n\nObjections\n' + (S.objs.map(o => `${ROLES[o.role].name}, ${objOn(o)}: ${o.text}`).join('\n') || 'None');
+}
+
+/* ---------- the modelling team ---------- */
+const asks = y => y === 3 ? 2 : 1, sig = v => n0(+(+v).toPrecision(2)), span = r => `${sig(r[0])} to ${sig(r[1])}`, yrs = a => a.years > 1 ? 'the next two years' : 'this year';
+const QS = {
+  spray: g => [G.levelOf(g.plan, 'irsK') ? 'What happens if we stop spraying in Karo?' : 'What happens if we start spraying in Karo again?', 'Spraying is one of your biggest costs.'],
+  selu: () => ['Can Selu reach zero by the end of year 4?', 'The strategic plan promises it.'],
+  money: () => ['Where would the next $1m save the most lives?', 'Compares one more step on each card.'],
+  missing: () => ['How many cases are we missing?', 'An estimate of the real numbers behind the reports.']
+};
+const ASSUME = `<div class="stackv"><h3>What they assumed</h3><ul class="disc" style="font-size:16px"><li>Every net given out is slept under, and every home offered spraying accepts it.</li><li>The rains are normal, and there are no outbreaks or shortages.</li><li>Prices stay as they are, and money can move freely between cards.</li></ul><p>The ranges cover gaps in your data. They don’t cover an assumption being wrong.</p></div>`;
+function advice(a) {
+  if (a.q === 'spray') return `<h3>${a.on ? 'If you stop spraying in Karo' : 'If you spray in Karo again'}</h3><p>We expect about <b>${span(a.range.map(Math.abs).sort((x, y) => x - y))} ${a.est > 0 ? 'more' : 'fewer'} deaths</b> over ${yrs(a)}, if everything else stays as it was last year.</p>`;
+  if (a.q === 'selu') return `<h3>Can Selu reach zero?</h3><p><b>Not in any version we ran.</b> People keep arriving with the parasite. In year 4 we expect ${span(a.keep.range)} real cases with last year’s programme, or ${span(a.high.range)} with it on High.</p>`;
+  if (a.q === 'missing') return `<h3>How many cases are you missing?</h3><table><tr><th>District</th><th class="n">Reported last year</th><th class="n">Probably real</th></tr>${a.rows.map(r => `<tr><td>${G.NAME[r.d]}</td><td class="n">${n0(r.reported)}</td><td class="n">${span(r.range)}</td></tr>`).join('')}</table>`;
+  const M = Math.max(...a.rows.map(r => r.range[1]));
+  return `<h3>Where would the next $1m save the most lives?</h3><p>Deaths prevented over ${yrs(a)} for each extra $1m a year. The bar is the range, and the mark is our best guess.</p><div class="why">${a.rows.map(r => `<span>${itemName(r.id)}</span>${r.id === 'commN' ? '<div class="small">Not in our model, because we assume people already cooperate</div><b>?</b>' : `<div class="rng"><i style="left:${r.range[0] / M * 100}%;width:${Math.max(.6, (r.range[1] - r.range[0]) / M * 100)}%"></i><u style="left:${r.est / M * 99}%"></u></div><b>${sig(r.est)}</b>`}`).join('')}</div>`;
+}
+const adviceList = l => l.map(a => `<div class="stackv adv"><p class="small soft">Asked in year ${a.year}</p>${advice(a)}</div>`).join('');
+function scModel() {
+  const g = S.game, now = S.advice.filter(a => a.year === g.year), n = asks(g.year), used = S.advice.map(a => a.q);
+  if (now.length) return `<div class="wrap pad stackv big"><h1>What the modellers found</h1><div class="two top"><div class="stackv">${adviceList(now)}</div><div class="stackv big">${ASSUME}<div class="want stackv"><p><b>Before you use this:</b> does anyone at the table know something that makes one of these assumptions wrong?</p></div>${soloBriefs()}<button class="go" id="next">See the planning board</button></div></div></div>`;
+  return `<div class="sea" style="min-height:calc(100vh - 70px)"><div class="wrap pad two top"><div class="stackv big"><h1>${g.year === 3 ? 'You have a modelling team now' : 'One more question for the modellers'}</h1><p class="lead">${g.year === 3 ? 'They have time to answer two questions before you must decide.' : 'They have time for one this year.'} Their answers come as ranges. The less complete your surveillance, the wider the range.</p><p>Agree together what you most need to know. What would you do differently depending on the answer?</p>${soloBriefs()}</div>
+  <div class="opts">${Object.keys(QS).filter(q => !used.includes(q)).map(q => { const [h, p] = QS[q](g); return `<button class="opt" id="q-${q}" data-q="${q}" aria-pressed="${S.qs.includes(q)}"><b>${h}</b><span>${p}</span></button>`; }).join('')}<div class="row"><button class="go" id="ask" ${S.qs.length === n ? '' : 'disabled'}>${n > 1 ? 'Ask these two questions' : 'Ask this question'}</button><span>${S.qs.length} of ${n} chosen</span></div></div></div></div>`;
+}
+
+/* ---------- phone ---------- */
+// For the finance lead, who gets asked about this every year.
+function deliveryNote() {
+  const c = (id, a, b) => { const x = G.itemCost(id, a, 1), y = G.itemCost(id, b, 1); return [Math.abs(y.donor - x.donor), Math.abs(y.delivery - x.delivery)]; }, up = c('netsK', 2, 3), dn = c('netsB', 2, 1);
+  return `<h3>How delivery costs work</h3><p>Use this when someone at the table gets lost.</p><p><b>The rule.</b> The donor pays for the nets, tests and medicines themselves. Getting them to people costs another 25 cents for every dollar, and that comes out of your flexible money.</p><div class="scroll"><table><tr><th>Example</th><th class="n">Donor grant</th><th class="n">Flexible</th></tr><tr><td>More nets in Karo, medium to high</td><td class="n">+${usd(up[0])}</td><td class="n">+${usd(up[1])}</td></tr><tr><td>Fewer nets in Bisana, medium to low</td><td class="n">−${usd(dn[0])}</td><td class="n">−${usd(dn[1])}</td></tr></table></div>
+  <details><summary>“We cut nets. Where did the money go?”</summary><p>Most of it was the donor’s, so it stays in the grant, unspent. It can pay for tests and medicines instead, but never for spraying, surveillance, community work or contingency. You only get the delivery money back: ${usd(dn[1])} from a ${usd(dn[0])} cut.</p></details>
+  <details><summary>“The grant is full. Can we still buy more?”</summary><p>Yes, but flexible money pays for everything above the limit: the goods and the delivery. Another ${usd(1)} of nets would then cost ${usd(1.25)} of flexible money.</p></details>
+  <details><summary>“Can we swap nets for medicines?”</summary><p>Yes. Both come from the grant and both cost 25% to deliver, so an equal swap costs nothing extra.</p></details>
+  <details><summary>“Does spraying have delivery costs?”</summary><p>No. The price on the card is the full price, and it is all flexible money. The same goes for surveillance and community work.</p></details>`;
+}
+function briefFor(r, f) {
+  const y = f.year, cuts = f.cut ? G.D.filter((d, i) => f.cut[i]).map(d => G.NAME[d]) : [], pick = o => o[y];
+  if (r === 'manager') { const selu = f.seluUp ? 'The minister saw that Selu’s reported cases went up, and asked you, “Are we going backwards?” You said no.' : 'The minister is pleased with Selu and has started drafting the announcement.';
+    const bis = f.cut?.[1] ? 'The minister rang you about Bisana. Most of the voters live there, and you were told to “fix it” this year. Trust there has dropped, so fewer people are using nets or letting spray teams in.' : 'Several members of parliament from Bisana want visible spraying in their city. It would buy you goodwill later.';
+    return {want: 'By the end of year 4, Selu reports no locally caught malaria.', know: pick({
+      1: ['The minister has already told the president that Selu will be malaria-free before the election. Nobody else on the team knows.', 'The deaths target matters to the donor and the reviewers. The minister has never once mentioned it to you.', 'Your permanent secretary dislikes surprises. A spike in reported cases, for any reason, means a phone call.'],
+      2: [selu, f.karoUp ? 'Karo’s rise reached the front page. You have been asked to “avoid anything that makes the figures look worse” this year.' : 'The Treasury has noticed Karo’s improvement and is asking which budget lines can now be cut.', bis],
+      3: [selu, 'A date has been pencilled in for the Selu announcement: next October, just before the election. If anything happens there, the minister wants to hear it from you first.', 'Your permanent secretary would rather the modellers didn’t put anything awkward about Selu in writing.', bis],
+      4: ['The minister’s adviser says a call is coming before the election: they want spray teams seen in Bisana. A refusal is easier to accept if you can point to evidence.', f.seluUp ? 'After the outbreak, the Selu announcement is hanging by a thread. The minister still hasn’t told the president.' : 'The Selu announcement is still on the calendar. You are no longer sure it should be.', f.cut?.[1] ? 'Bisana has had a hard year, and the minister blames you personally.' : 'The minister thinks you have been fair to Bisana, for now.']}),
+    think: pick({1: 'Will you tell the team about the promise, or just argue hard for Selu?', 2: 'Better surveillance in Selu may be the only way to prove elimination. It may also find more cases first.', 3: 'Do you want the team to ask the modellers about Selu? What will you do if the answer is no?', 4: 'What do you want to be remembered for: the promise, the election or the deaths target?'})}; }
+  if (r === 'finance') { const v = G.valueTable(), claw = f.claw ? 'You missed the 90% rule, so the grant has been cut. The donor’s country officer has asked to see you.' : 'You met the 90% rule, and the donor is happy.';
+    return {want: 'Spend at least 90% of the donor grant every year. If you don’t, the donor cuts next year’s grant by whatever you left unspent.', know: pick({
+      1: ['The spraying contractor has told you prices will rise 15% next year. It isn’t public yet.', 'The team doesn’t know about the 90% rule. They may see cutting nets as an easy way to free up delivery money.', 'The Treasury will take back any flexible money left at year end, but a plan with no contingency worries you.'],
+      2: [claw, 'A shipping agent tells you this year’s nets may be delayed. Air freight would cost about $0.5m, from contingency.', 'With spraying 15% dearer, last year’s plan leaves you less contingency than it did.'],
+      3: [claw, 'The country officer let something slip: every grant will probably shrink by about 15% next year. It hasn’t been announced.', 'The donor is paying for the modellers, and will expect to hear how you used their advice.'],
+      4: [claw, 'The smaller grant is final. If last year’s nets and medicines no longer fit inside it, the overflow comes out of flexible money.', 'The minister’s office has asked you, quietly, what a quick spraying campaign in Bisana would cost. You said about $0.5m.']}),
+    think: pick({1: 'The best value isn’t always affordable, fundable or fair. Which of those will you argue for?', 2: 'How much contingency is enough? What would you say to someone who calls it wasted money?', 3: 'Anything you expand this year may have to be cut next year. Who will you warn, and when?', 4: 'When the money shrinks, do you trim everything a little or cut one thing completely?'}),
+    extra: deliveryNote() + `<h3>From an old consultant’s report</h3><p class="small">One step up from the plan you inherited, at year 1 prices including delivery, over two years.</p><table><tr><th>Option</th><th class="n">Extra a year</th><th class="n">Per death averted</th></tr>${v.map(o => `<tr><td>${o.name}</td><td class="n">${usd(o.cost)}</td><td class="n">${o.per === Infinity ? 'Too few to say' : '$' + n0(Math.round(o.per / 100) * 100)}</td></tr>`).join('')}</table><p class="small">The report leaves out elimination, fairness and whether the money can be used that way.</p>`}; }
+  if (r === 'surv') { const pct = 20 + (f.rep || 0) * 5, rep = f.rep > 6 ? `Karo now reports about ${pct}% of its cases. Part of any rise there is simply better counting.` : f.rep > 5 ? 'Karo still reports only half of its cases. The team is planning around numbers you don’t believe.' : `Karo’s reporting has fallen to about ${pct}% of cases. The figures look better than the truth.`;
+    return {want: 'At least 80% of malaria cases are reported in every district by the end of year 4.', know: pick({
+      1: ['Only about half of Karo’s cases are ever reported. Bisana reports about 65% and Selu about 75%.', 'Better reporting makes the published numbers rise even if malaria doesn’t. Fewer tests do the opposite: cases go unseen. Deaths are harder to miss, so watch those.', 'The weather service has privately told you to expect a very wet season in Karo.'],
+      2: [rep, 'Your follow-up teams in Selu can only respond to cases that get reported. The missed ones keep spreading.', 'The weather service expects a normal season this year.'],
+      3: [rep, 'The modellers depend on your data. The less complete it is, the wider their ranges will be.', 'A clinic near Selu’s border has reported an odd cluster of fevers among seasonal workers. It isn’t confirmed.'],
+      4: [rep, 'The deaths target uses recorded deaths. If reporting gets worse, the target gets easier to hit. Nobody has said this out loud.', 'In Selu, you still can’t reliably tell a local case from one that arrived across the border.']}),
+    think: pick({1: 'Surveillance never saved anyone directly. How will you explain why it’s worth more than medicines this year?', 2: 'If the headlines are wrong about the trend, whose job is it to say so?', 3: 'Which question for the modellers would show the team what your data can’t?', 4: 'With less money, someone will suggest cutting surveillance. What would the country stop being able to see?'})}; }
+  const trust = f.low ? 'Trust in Karo is falling. Spray teams are being turned away at the door.' : 'In Karo, more people are opening their doors to spray teams than before.', lost = cuts.length ? `District officers in ${cuts.join(' and ')} have asked you why their services were cut. You had no good answer.` : 'No district lost services last year. Everyone expects that to continue.';
+  return {want: 'No district gets less prevention or treatment than it had when you started: nets, spraying, or testing and treatment.', know: pick({
+    1: ['About a third of Karo’s clinics ran out of tests at some point last season, and that was in a normal year.', 'Many families in Karo own nets but don’t sleep under them in the hot months. Some refuse spraying because of a rumour that it is harmful.', 'Selu’s clinics are quiet. The staff there are asking you why they get so much attention.'],
+    2: [f.poor ? 'Karo’s clinics ran short during the rains. Staff there say they no longer believe the ministry’s promises.' : 'Karo’s clinics stayed open and stocked through the rains. People noticed.', trust, lost],
+    3: ['In one Karo village you visited, half the nets were still in their packets. People there have never been asked why. You wonder if the modellers know.', trust, lost],
+    4: [f.poor ? 'Selu’s border villages felt abandoned during the outbreak. Many have stopped going to the clinic.' : 'Selu’s border villages still talk about the teams who came during the outbreak.', 'District officers have seen election promises before. A campaign that is announced and never arrives does more harm than none.', lost]}),
+  think: pick({1: 'Treating every district equally isn’t the same as treating them fairly. What will you say to the one that gets less?', 2: 'What have you heard on the road that isn’t in anyone’s numbers?', 3: 'The modellers have never been to Karo. What do they need to hear from you?', 4: 'Someone will lose out this year. Who should tell them, and when?'})};
+}
+const INTRO = {
+  manager: ['You run the malaria programme. When things go well, the minister takes the credit. When they don’t, your phone rings.', 'The Selu programme card, and any choice that will make reported cases go up.', 'We’ve signed a strategic plan. Before we talk about money, can we agree which of its promises we can actually keep?'],
+  finance: ['You look after the money: the government’s, and the donor’s. You are the only one who has read the grant agreement.', 'The donor grant bar, the flexible money bar, and how much contingency is left.', 'I’m happy to fund good ideas. For each one, tell me which bar it comes out of and what we stop doing.'],
+  surv: ['You run the malaria data system. Everyone quotes your numbers, and few people ask how they were made.', 'The surveillance card, and any claim that depends on last year’s numbers being right.', 'Before we use these case numbers to decide anything, ask me how many cases we think we’re missing.'],
+  liaison: ['You spend most of your year on the road between district offices, clinics and village meetings. You are their voice here.', 'Any card for nets, testing and treatment, spraying or Selu that drops below last year’s level.', 'Whatever we cut, someone will have to go and explain it to people. That will be me, so tell me what I’m going to say.']
+};
+function scPhone() {
+  const p = S.phone, f = p.code ? G.decode(p.code) : null, full = p.code.replace(/[^a-z0-9]/gi, '').length >= 4, ok = f && p.role, b = ok && briefFor(p.role, f);
+  return `<div class="wrap pad brief stackv big"><button id="home">Back</button>${ok ? '' : `<h2>Your private brief</h2><p>${f ? 'Code accepted. Choose the role you were given.' : 'Choose the role you were given, then type the code from the laptop.'}</p>`}
+  ${ok ? `<div style="border-radius:12px;overflow:hidden;max-width:220px">${face(p.role)}</div><h2>${ROLES[p.role].name}, year ${f.year}</h2><p class="lead">${INTRO[p.role][0]}</p><div class="want"><b>What you want</b><p>${b.want}</p></div><div class="stackv"><h3>What only you know</h3><ul>${b.know.map(k => `<li>${k}</li>`).join('')}</ul></div>${b.extra ? `<div class="stackv">${b.extra}</div>` : ''}<div class="stackv"><h3>To think about</h3><p>${b.think}</p></div><div class="stackv"><h3>On the planning board, watch</h3><p>${INTRO[p.role][1]}</p></div><div>${f.year === 1 ? `<details><summary>Stuck for an opening line?</summary><p>“${INTRO[p.role][2]}”</p></details>` : ''}<details><summary>What each option does</summary>${['netsK', 'treatK', 'irsK', 'seluP', 'survN', 'commN'].map(id => `<p><b>${G.ITEMS[id].name}: ${WHAT[kind(id)][0].toLowerCase()}.</b> ${WHAT[kind(id)][1]}</p>`).join('')}</details>${nmsp()}</div><p class="soft">Say whatever you like about this, but don’t show your screen. When the laptop shows a new code, scan it or enter it below.</p>` :
+    `<div class="roles" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(ROLES).map(r => `<button data-role="${r}" id="role-${r}" aria-pressed="${p.role === r}">${face(r)}${ROLES[r].name}</button>`).join('')}</div>`}
+  <div class="stackv"><label for="code"><b>Code from the laptop</b></label><div class="row"><input id="code" class="code" style="color:var(--ink);width:170px" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${ok ? '' : esc(p.code)}"><button class="go" id="open">Open brief</button></div><p id="err" role="status" class="over">${full && !f ? 'That code doesn’t match. Check it against the laptop.' : S.phoneErr || ''}</p></div>${ok ? '<button id="swap">I have a different role</button>' : ''}</div>`;
+}
+function scHome() {
+  const on = S.game;
+  return `<div class="sea"><div class="wrap pad two"><div class="stackv big"><h1>The Malaria Budget</h1><p class="lead">You run a country’s malaria programme. You have three districts, four years and not enough money. Each of you knows something the others don’t.</p>
+  <div class="row"><button class="go" id="new">${on ? 'Start a new game' : 'Start on this laptop'}</button>${on ? '<button id="cont">Continue our game</button>' : ''}<button id="phone">My private brief</button><button id="solo">Test it alone</button></div><p class="soft">For teams of three or four. About an hour, plus discussion.</p></div>${map()}</div></div>
+  <div class="wrap pad stackv big"><h2>Four people, one plan</h2><div class="roles">${Object.keys(ROLES).map(r => `<div class="stackv"><div style="border-radius:12px;overflow:hidden">${face(r)}</div><h3>${ROLES[r].name}</h3><p class="soft">${{manager: 'Answers for the national strategic plan, and to the minister.', finance: 'Knows what things really cost and what the donor expects.', surv: 'Knows how far the numbers can be trusted.', liaison: 'Hears from clinics and communities first.'}[r]}</p></div>`).join('')}</div>
+  <div class="two top"><div class="stackv"><h2>How to play</h2><ol class="disc"><li>Open the game on one laptop. Everyone else opens this page on a phone.</li><li>Pick a role each. In a team of three, one person plays both surveillance and liaison.</li><li>Go through the briefing slides together, then read your private briefs. Neither is timed.</li><li>Start the clock, and agree a plan together in five minutes.</li><li>Something will go wrong. Respond with whatever contingency you kept.</li><li>From year 3, a modelling team can answer your questions before you plan.</li></ol></div>
+  <div class="stackv"><h2>For the facilitator</h2><p>Allow about 17 minutes for year 1 and 13 to 16 for each later year, including time to read. If time is short, teams can end the game after year 2 or 3 and still get a full debrief. Only the five-minute negotiation has a clock. At zero, the plan is submitted as it stands. Step times are shown at the end.</p><p>“Test it alone” shows all four private briefs on one screen, so you can try the game without phones.</p><p>Every team gets the same weather and events, so you can compare plans across the class. The country is fictional, and all costs and effect sizes are placeholders for review.</p></div></div></div>`;
+}
+
+/* ---------- drawing and events ---------- */
+let last = '';
+function draw() {
+  const a = document.activeElement?.id, v = view();
+  let h; if (v === 'brief') h = scPhone(); else if (v === 'table' && S.game) h = bar() + {context: scContext, roles: scRoles, model: scModel, plan: scPlan, event: scEvent, results: scResults, debrief: scDebrief}[S.phase](); else h = scHome();
+  app.innerHTML = h; if (a && $(a)) { let e = $(a); if (e.disabled) e = $(a.endsWith('-up') ? a.replace(/up$/, 'dn') : a.replace(/dn$/, 'up')) || e; e.focus({preventScroll: true}); }
+  tick();
+}
+function tick() { const c = $('clock'); if (!c || !S.clock) return; const s = Math.ceil((S.end - Date.now()) / 1000); if (s <= 0) return timeUp(); c.textContent = mmss(s); c.className = 'num' + (s <= 30 ? ' over' : ''); }
+setInterval(tick, 1000);
+const go = h => { if (view() === h) draw(); else location.hash = h; scrollTo(0, 0); };
+function openBrief() { const f = G.decode(S.phone.code); S.phoneErr = !S.phone.role ? 'Choose your role first.' : f ? '' : 'That code doesn’t match. Check it against the laptop.'; save(); draw(); if (f && S.phone.role) { document.activeElement?.blur(); scrollTo(0, 0); } }
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+  if (d.it) { S.plan = G.setLevel(S.plan, d.it, Math.max(0, Math.min(3, G.levelOf(S.plan, d.it) + +d.s))); if (G.money(S.game, S.plan).left >= -1e-9) S.good = G.clone(S.plan); save(); draw(); }
+  else if (d.rdy) { S.ready = S.ready.includes(d.rdy) ? S.ready.filter(k => k !== d.rdy) : [...S.ready, d.rdy]; save(); draw(); }
+  else if (b.id === 'clockgo') { startClock(); scrollTo(0, 0); }
+  else if (b.id === 'prev') { S.slide--; save(); draw(); scrollTo(0, 0); }
+  else if (b.id === 'fwd') { if (S.slide < slides().length - 1) { S.slide++; save(); draw(); scrollTo(0, 0); } else phase('roles'); }
+  else if (d.opt) { S.pick = d.opt; save(); draw(); }
+  else if (b.id === 'confirm') { S.game = G.play(S.game, S.plan, S.pick); phase('results'); }
+  else if (d.role) { S.phone.role = d.role; S.phoneErr = ''; save(); draw(); }
+  else if (b.id === 'next') { if (S.phase === 'results') phase(S.game.year <= G.YEARS ? 'context' : 'debrief'); else { const l = phs(S.game.year); phase(l[l.indexOf(S.phase) + 1]); } }
+  else if (b.id === 'stop') { S.ended = true; phase('debrief'); }
+  else if (d.q) { const n = asks(S.game.year); S.qs = S.qs.includes(d.q) ? S.qs.filter(q => q !== d.q) : [...S.qs, d.q].slice(-n); save(); draw(); }
+  else if (b.id === 'ask') { S.advice = [...(S.advice || []), ...S.qs.map(q => G.ask(S.game, q))]; save(); draw(); scrollTo(0, 0); }
+  else if (b.id === 'undo') { S.plan = G.clone(S.game.plan); save(); draw(); }
+  else if (b.id === 'oadd') { const t = S.draft.text.trim(); if (t) { S.objs.push({role: $('orole').value, text: t, year: S.game.year, on: S.phase === 'event' ? 'response to “' + G.event(S.game, S.plan).title + '”' : 'the plan'}); S.draft = {role: '', text: ''}; S.objOpen = true; save(); draw(); } else $('otext').focus(); }
+  else if (b.id === 'new' || b.id === 'solo') { if (S.game && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Erase the current game?'; } else { start(b.id === 'solo'); scrollTo(0, 0); } }
+  else if (b.id === 'again') { S.game = null; save(); go('start'); }
+  else if (b.id === 'cont') go('table'); else if (b.id === 'phone') go('brief'); else if (b.id === 'home') go('start');
+  else if (b.id === 'open') openBrief(); else if (b.id === 'swap') { S.phone = {role: '', code: S.phone.code}; save(); draw(); scrollTo(0, 0); }
+  else if (b.id === 'copy') { const ok = () => b.textContent = 'Copied', no = () => { const t = document.createElement('pre'); t.textContent = summary(); t.style.whiteSpace = 'pre-wrap'; b.parentNode.after(t); b.textContent = 'Select the text below'; }; try { navigator.clipboard.writeText(summary()).then(ok, no); } catch (x) { no(); } }
+});
+app.addEventListener('input', e => { const t = e.target; if (t.id === 'otext') S.draft.text = t.value; if (t.id === 'orole') S.draft.role = t.value; if (t.id === 'code') S.phone.typed = t.value; save(); });
+app.addEventListener('toggle', e => { if (e.target.id === 'objd') S.objOpen = e.target.open; }, true);
+app.addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (e.target.id === 'code') { S.phone.code = e.target.value; openBrief(); } if (e.target.id === 'otext') $('oadd').click(); });
+app.addEventListener('click', e => { if (e.target.id === 'open') { S.phone.code = $('code')?.value || S.phone.code; } }, true);
+addEventListener('keydown', e => { if (view() !== 'table' || S.phase !== 'context' || !S.game) return; if (e.key === 'ArrowRight' && S.slide < slides().length - 1) $('fwd').click(); if (e.key === 'ArrowLeft') $('prev').click(); });
+const fromLink = () => { const c = location.hash.split('-')[1]; if (view() === 'brief' && c && G.decode(c)) { S.phone.code = c; S.phoneErr = ''; save(); } };
+addEventListener('hashchange', () => { fromLink(); draw(); });
+const boot = d => { try { S = {...S, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch (e) {} if (d && d.phase) S = {...S, ...d}; S.advice = S.advice || []; S.qs = S.qs || []; if (!PH.includes(S.phase) && S.phase !== 'debrief' || S.phase === 'debrief' && !S.ended && S.game && S.game.year <= G.YEARS) S.phase = 'context'; if (S.game && !S.phone) S.phone = {role: '', code: ''}; if (S.game && S.plan) { S.game.plan = G.snap(S.game.plan); S.plan = G.snap(S.plan); if (S.good) S.good = G.snap(S.good); S.game.years.forEach(y => y.plan = G.snap(y.plan)); } fromLink(); draw(); };
+window.claude?.hot?.snapshot(() => S);
+if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data);
+}
+</script></body></html>
