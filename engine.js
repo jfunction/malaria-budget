@@ -147,6 +147,7 @@ const G = (() => {
   }
   // Where a net delay leaves the biggest gap: Karo, unless only Bisana ordered nets.
   const gapIn = plan => !plan.nets.karo && plan.nets.bisana ? 'bisana' : 'karo';
+  const people = (d, n) => { const v = DIST[d].pop * eff('irs', d, n); return v >= 1e6 ? (v / 1e6).toFixed(1) + ' million' : v.toLocaleString('en-US'); };
   function event(s, plan) {
     const left = money(s, plan).left, anyNets = plan.nets.karo + plan.nets.bisana > 0, gap = gapIn(plan);
     const E = s.year === 1 ? {
@@ -173,14 +174,20 @@ const G = (() => {
         {id: 'part', cost: .3, name: 'Send extra follow-up teams', note: 'Tests around known cases. Some infections will be missed.'},
         {id: 'move', cost: 0, name: 'Borrow Karo’s health workers', note: 'A fair response in Selu. Karo’s clinics are short-staffed during their peak.'},
         {id: 'none', cost: 0, name: 'Leave it to Selu’s clinics', note: 'They treat the people who come in. The rest keep spreading it.'}]
-    } : {
-      id: 'vote', when: 'October, year 4', title: 'The minister wants spraying in Bisana',
-      text: 'The election is five weeks away. The minister wants spray teams on Bisana’s streets before people vote, and wants to know today what you will do.',
+    } : plan.irs.bisana > 2 ? {
+      id: 'vote', when: 'October, year 4', title: 'The minister wants cameras in Bisana',
+      text: `The election is five weeks away. Your plan already sprays the homes of ${people('bisana', plan.irs.bisana)} people in Bisana, and the teams there can’t do any more. The minister wants to stand in front of them on the evening news.`,
       options: [
-        {id: 'pay', cost: .5, off: plan.irs.bisana > 2 && 'Bisana’s spray teams are already at full stretch', name: 'Pay for an extra Bisana campaign', note: 'Sprays more homes there. The minister is happy.'},
-        {id: 'move', cost: 0, off: !plan.irs.karo ? 'There are no spray teams in Karo to move' : plan.irs.bisana > 2 && 'Bisana’s spray teams are already at full stretch', name: 'Move spray teams from Karo', note: 'Karo’s spraying stops early, so fewer homes there are protected.'},
-        {id: 'promise', cost: 0, name: 'Announce it for after the election', note: 'Everyone knows the rains will have started by then. Bisana will remember.'},
-        {id: 'refuse', cost: 0, name: 'Refuse, and explain your plan', note: 'The plan stays as it is. The minister will not forget.'}]
+        {id: 'show', cost: 0, name: 'Let the minister join the spray teams', note: 'The spraying stays the same. The minister takes the credit before the vote.'},
+        {id: 'refuse', cost: 0, name: 'Keep the campaign out of the election', note: 'The spraying stays the same. The minister will not forget.'}]
+    } : {
+      id: 'vote', when: 'October, year 4', title: 'The minister wants more spraying in Bisana',
+      text: `The election is five weeks away. ${plan.irs.bisana ? `Your plan already sprays the homes of ${people('bisana', plan.irs.bisana)} people in Bisana, but the minister wants more spray teams` : 'Your plan has no spraying in Bisana, and the minister wants spray teams'} on the streets there before people vote. You must answer today.`,
+      options: [
+        {id: 'pay', cost: .5, name: 'Pay for extra spray teams in Bisana', note: 'Protects about 450,000 more people there. The minister is happy.'},
+        {id: 'move', cost: 0, off: !plan.irs.karo && 'There are no spray teams in Karo to move', name: 'Move spray teams from Karo to Bisana', note: 'Protects about 450,000 more people in Bisana and 400,000 fewer in Karo. The minister is happy.'},
+        {id: 'refuse', cost: 0, name: 'Say no, and explain your plan', note: 'The plan stays as it is. The minister will not forget.'},
+        {id: 'promise', cost: 0, name: 'Promise Bisana extra spraying after the vote', note: 'The minister gets something to announce. But the rains will have started by then, so it protects nobody this season, and Bisana will remember.'}]
     };
     E.options.forEach(o => o.blocked = o.off ? o.off : o.cost > left + 1e-9 ? 'Not enough contingency' : '');
     return E;
@@ -335,6 +342,6 @@ const G = (() => {
     const b = i => !!(v >> i & 1), year = (v & 3) + 1; if (year === 1) return v ? null : {year};
     return {year, claw: b(2), rep: b(3) + 2 * b(4) + 4 * b(5) + 8 * b(6), seluUp: b(7), karoUp: b(8), poor: b(9), cut: [b(10), b(11), b(12)], low: b(13)};
   }
-  return {D, L, I, ITEMS, setLevel, levelOf, itemCost, snap, NAME, DIST, LEVER, START, FIXED, GRANT, FLEX, DELIVERY, PAR, clone, r2, baseline, newGame, cost, money, event, YEARS, trim, carry, turning, ask, play, explain, counting, rollover, below, valueTable, facts, encode, decode};
+  return {D, L, I, ITEMS, setLevel, levelOf, itemCost, snap, NAME, DIST, LEVER, START, FIXED, GRANT, FLEX, DELIVERY, PAR, clone, r2, baseline, newGame, cost, money, event, YEARS, trim, carry, turning, ask, useNet, accept, play, explain, counting, rollover, below, valueTable, facts, encode, decode};
 })();
 if (typeof module !== 'undefined') module.exports = G;

@@ -34,4 +34,7 @@ const mv = G.play(G.newGame(), G.START, 'raid').last; assert(mv.karo.deaths < no
     const y = s.years[k], t = (r, q) => G.D.reduce((a, d) => a + r[d][q], 0), gap = t(y.res, 'repCases') / t(y.before, 'repCases') - t(y.res, 'cases') / t(y.before, 'cases'), c = G.counting(s.years, k), kind = c.more.length ? (c.less.length ? 'both' : 'more') : c.less.length ? 'less' : 'none';
     seen[kind]++; n++; if (kind === 'more' && gap < -.01 || kind === 'less' && gap > .01 || kind === 'none' && Math.abs(gap) > .05) bad[kind]++; } }
   console.log('case-count hints', JSON.stringify({n, seen, bad})); assert(bad.more + bad.less + bad.none < n * .02); }
+// the election event must fit the plan: with Bisana already on High, only the publicity is in question
+{ let s = G.newGame(); for (const c of ['full', 'wait', 'none']) s = G.play(s, G.trim(s, s.plan), c); const at = n => G.event(s, G.setLevel(s.plan, 'irsB', n)), sum = o => { const q = G.play(s, G.setLevel(s.plan, 'irsB', 3), o).last; return G.D.reduce((a, d) => a + q[d].deaths, 0); };
+  assert.deepEqual(at(3).options.map(o => o.id), ['show', 'refuse']); assert(at(3).text.includes('1.8 million')); assert(at(0).text.includes('no spraying')); assert(at(1).text.includes('600,000')); assert.equal(sum('show'), sum('refuse')); }
 console.log('all checks passed; year 1 code', G.encode({year: 1}));
